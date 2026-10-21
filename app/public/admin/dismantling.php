@@ -12,8 +12,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete') {
         $st = $pdo->prepare('SELECT foto FROM dismantling WHERE id = ?');
         $st->execute([(int) $_POST['id']]);
-        if ($f = $st->fetchColumn()) @unlink(UPLOAD_DIR . '/' . basename((string) $f));
+        $regiFoto = (string) $st->fetchColumn();
         $pdo->prepare('DELETE FROM dismantling WHERE id = ?')->execute([(int) $_POST['id']]);
+        // Csak akkor törlünk, ha a donorhoz tartozó alkatrészek sem használják már
+        kep_torol($pdo, $regiFoto);
         flash('Bontási autó törölve.');
         header('Location: /admin/dismantling.php');
         exit;
@@ -41,8 +43,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!$hiba) {
             if ($id > 0) {
                 if ($foto) {
+                    $old = $pdo->prepare('SELECT foto FROM dismantling WHERE id = ?');
+                    $old->execute([$id]);
+                    $regiFoto = (string) $old->fetchColumn();
                     $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, foto=?, aktiv=? WHERE id=?')
                         ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, $foto, tf($aktiv), $id]);
+                    if ($regiFoto !== '' && $regiFoto !== $foto) kep_torol($pdo, $regiFoto);
                 } else {
                     $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, aktiv=? WHERE id=?')
                         ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv), $id]);

@@ -10,9 +10,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
     $xff = trim((string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''));
     $proxyMogett = getenv('TRUST_PROXY') || getenv('RENDER');
-    $ip = $proxyMogett && $xff !== ''
-        ? trim(end(explode(',', $xff)) ?: $remote)
-        : $remote;
+    $ip = $remote;
+    if ($proxyMogett && $xff !== '') {
+        $xffParts = explode(',', $xff);
+        $ip = trim($xffParts[array_key_last($xffParts)]) ?: $remote;
+    }
     $ip = mb_substr($ip, 0, 45);
 
     $att = $pdo->prepare('SELECT zarva FROM login_attempts WHERE ip = ?');

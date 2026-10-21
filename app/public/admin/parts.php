@@ -15,14 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete') {
         $st = $pdo->prepare('SELECT foto, fotok FROM parts WHERE id = ?');
         $st->execute([(int) $_POST['id']]);
-        if ($r = $st->fetch()) {
-            foreach (array_merge([(string) ($r['foto'] ?? '')], explode(',', (string) $r['fotok'])) as $f) {
-                $f = trim($f);
-                if ($f !== '') @unlink(UPLOAD_DIR . '/' . basename($f));
-            }
-        }
+        $r = $st->fetch() ?: ['foto' => '', 'fotok' => ''];
         $pdo->prepare('DELETE FROM parts WHERE id = ?')->execute([(int) $_POST['id']]);
-        flash('Alkatrész és a fotói törölve.');
+        // Csak akkor törlünk fájlt, ha már semmi sem hivatkozik rá
+        // (kötegelt tételeknél a donorfotót több sor osztja).
+        foreach (array_merge([(string) $r['foto']], explode(',', (string) $r['fotok'])) as $f) {
+            kep_torol($pdo, $f);
+        }
+        flash('Alkatrész törölve.');
         header('Location: /admin/parts.php');
         exit;
     }
@@ -84,8 +84,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$hiba) {
             if ($id > 0) {
                 if ($foto) {
-                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, cikkszam=?, motorkod=?, statusz=?, ar=?, foto=?, fotok=?, aktiv=? WHERE id=?')
+                    // Saját fotó érkezett: a donorfotó-jelölés lekerül, a régi fájlt
+                    // referencia-ellenőrzéssel töröljük (donorfotót máshol is használhatják)
+                    $old = $pdo->prepare('SELECT foto FROM parts WHERE id = ?');
+                    $old->execute([$id]);
+                    $regiFoto = (string) $old->fetchColumn();
+                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, cikkszam=?, motorkod=?, statusz=?, ar=?, foto=?, foto_donor=FALSE, fotok=?, aktiv=? WHERE id=?')
                         ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $foto, $fotokStr, tf($aktiv), $id]);
+                    if ($regiFoto !== '' && $regiFoto !== $foto) kep_torol($pdo, $regiFoto);
                 } else {
                     $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, cikkszam=?, motorkod=?, statusz=?, ar=?, fotok=?, aktiv=? WHERE id=?')
                         ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $fotokStr, tf($aktiv), $id]);
@@ -105,6 +111,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('Mentve — a típus/motor/kategória megmaradt.');
                 header('Location: /admin/parts.php?uj=1');
                 exit;
+            }
+            // A kipipált/régebbi galériafotók, amik kiestek a listából: ref-ellenőrzéses törlés
+            if ($id > 0) {
+                $regiek = array_filter(array_map('trim', explode(',', $fotokDb)));
+                foreach (array_diff($regiek, $fotokLista) as $eltavolitott) {
+                    kep_torol($pdo, $eltavolitott);
+                }
             }
             flash('Alkatrész mentve.');
             header('Location: /admin/parts.php');

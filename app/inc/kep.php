@@ -53,3 +53,22 @@ function kep_feldolgozas(string $forras, int $size, ?string &$hiba): ?string
     }
     return $name;
 }
+
+// Képfájl-törlés referencia-ellenőrzéssel: csak akkor unlinkeljük a
+// lemezről, ha egyetlen parts/dismantling sor sem hivatkozik rá
+// (a kötegelt tételek a donorautó fotóját osztják meg!).
+// Fontos: a saját sor törlése/fotó-cseréje UTÁN kell meghívni.
+function kep_torol(PDO $pdo, string $fajl): void
+{
+    $fajl = basename(trim($fajl));
+    if ($fajl === '') return;
+    $st = $pdo->prepare("SELECT (
+            SELECT COUNT(*) FROM parts WHERE foto = ? OR fotok LIKE ?
+        ) + (
+            SELECT COUNT(*) FROM dismantling WHERE foto = ?
+        )");
+    $st->execute([$fajl, '%' . $fajl . '%', $fajl]);
+    if ((int) $st->fetchColumn() === 0) {
+        @unlink(UPLOAD_DIR . DIRECTORY_SEPARATOR . $fajl);
+    }
+}
