@@ -18,7 +18,7 @@ $q = trim((string) ($_GET['q'] ?? ''));
 $kat = isset($kategoriak[$_GET['kategoria'] ?? '']) ? (string) $_GET['kategoria'] : '';
 $jar = in_array($_GET['jarmu'] ?? '', ['szemely', 'haszon'], true) ? (string) $_GET['jarmu'] : '';
 $oldal = max(1, (int) ($_GET['oldal'] ?? 1));
-$per = 24;
+$per = 25;
 $lapozott = $q !== '' || $kat !== '' || $jar !== '' || $oldal > 1;
 
 function plink(string $q, string $kat, string $jar, int $oldal): string
@@ -40,7 +40,7 @@ $oldalak = 1;
 if (!$lapozott) {
     // Szűretlen nézet: 9-9 friss tétel kategóriánként + darabszám
     foreach ($kategoriak as $key => $_) {
-        $st = $pdo->prepare('SELECT * FROM parts WHERE aktiv AND kategoria = ? ORDER BY letrehozva DESC LIMIT 9');
+        $st = $pdo->prepare('SELECT * FROM parts WHERE aktiv AND kategoria = ? ORDER BY letrehozva DESC LIMIT 10');
         $st->execute([$key]);
         $byKat[$key] = $st->fetchAll();
         $kc = $pdo->prepare('SELECT COUNT(*) FROM parts WHERE aktiv AND kategoria = ?');
@@ -144,7 +144,7 @@ function pcard(array $p): void
       <div class="plist">
         <?php foreach ($byKat[$key] as $p) pcard($p); ?>
       </div>
-      <?php if ($katDb[$key] > 9): ?>
+      <?php if ($katDb[$key] > 10): ?>
       <p style="text-align:center;margin:-6px 0 8px"><a class="btn ghost" href="<?= e(plink('', $key, '', 1)) ?>">MIND A <?= $katDb[$key] ?> MUTATÁSA →</a></p>
       <?php endif; ?>
       <?php else: ?>
