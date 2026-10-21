@@ -488,3 +488,7 @@ body.lb-open{overflow:hidden}
 .st-toggle{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:3px 8px;font-size:10px;letter-spacing:.08em;font-weight:600}
 .st-toggle.raktaron{color:#1e7d32;border-color:#1e7d32}
 .st-toggle.eladva{color:var(--danger,#c0392b);border-color:var(--danger,#c0392b)}
+
+/* ============ KÖTEGELT FELVITEL ============ */
+.donor-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.donor-grid .btn{white-space:nowrap}

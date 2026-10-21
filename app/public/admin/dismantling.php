@@ -103,6 +103,7 @@ require __DIR__ . '/../../inc/adminnav.php';
           <td><?= e($s['megjegyzes']) ?></td>
           <td class="mono"><?= istrue($s['aktiv']) ? 'AKTÍV' : 'REJTETT' ?></td>
           <td class="acts">
+            <a class="btn ghost small" href="/admin/kotegez.php?d=<?= (int)$s['id'] ?>" title="Alkatrészek felvitele ehhez az autóhoz">+Tétel</a>
             <a href="/admin/dismantling.php?szerkeszt=<?= (int)$s['id'] ?>">Szerk.</a>
             <form method="post" style="display:inline" data-confirm="Biztosan törlöd: „<?= e($s['tipus']) ?>"?">
               <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$s['id'] ?>">

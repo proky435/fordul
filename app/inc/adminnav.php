@@ -10,6 +10,9 @@ try {
   <div class="wrap adminbar-in mono">
     <span class="ab-title">ADMIN</span>
     <a<?= $anav === 'parts' ? ' class="sel"' : '' ?> href="/admin/parts.php">Alkatrészek</a>
+    <a<?= $anav === 'kotegez' ? ' class="sel"' : '' ?> href="/admin/kotegez.php">Kötegelt</a>
+    <a<?= $anav === 'import' ? ' class="sel"' : '' ?> href="/admin/import.php">Import</a>
+    <a<?= $anav === 'gyors' ? ' class="sel"' : '' ?> href="/admin/gyors.php">Gyors</a>
     <a<?= $anav === 'bontas' ? ' class="sel"' : '' ?> href="/admin/dismantling.php">Éppen bontjuk</a>
     <a<?= $anav === 'ingyen' ? ' class="sel"' : '' ?> href="/admin/posts.php?rovat=ingyen">Ingyen adjuk</a>
     <a<?= $anav === 'hirek' ? ' class="sel"' : '' ?> href="/admin/posts.php?rovat=hir">Hírek</a>

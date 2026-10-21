@@ -1,57 +1,12 @@
 <?php
 require_once __DIR__ . '/../../inc/auth.php';
+require_once __DIR__ . '/../../inc/kep.php';
 require_login();
 $pdo = db();
 $hiba = '';
 
 $katNev = ['bontott' => 'Bontott', 'gyari' => 'Gyári új', 'utangyartott' => 'Utángyártott'];
 $jarNev = ['szemely' => 'Személyautó', 'haszon' => 'Haszongépjármű'];
-
-function ment_foto(string $tmp, int $size, ?string &$hiba): ?string
-{
-    $info = @getimagesize($tmp);
-    $mime = $info['mime'] ?? '';
-    if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || $size > 8 * 1024 * 1024) {
-        $hiba = 'Csak JPG, PNG vagy WebP kép tölthető fel (max. 8 MB).';
-        return null;
-    }
-
-    // GD: EXIF-elforgatás + max. 1600 px + WebP-konverzió
-    if (function_exists('imagecreatefromstring')) {
-        $src = @imagecreatefromstring((string) file_get_contents($tmp));
-        if ($src) {
-            if (function_exists('exif_read_data') && function_exists('imagerotate') && $mime === 'image/jpeg') {
-                $o = (@exif_read_data($tmp) ?: [])['Orientation'] ?? 1;
-                $deg = match ((int) $o) { 3 => 180, 6 => -90, 8 => 90, default => 0 };
-                if ($deg !== 0 && ($rot = @imagerotate($src, $deg, 0)) !== false) {
-                    $src = $rot;
-                }
-            }
-            [$w, $h] = [imagesx($src), imagesy($src)];
-            $r = min(1, 1600 / max($w, $h));
-            $dst = $src;
-            if ($r < 1) {
-                $dst = imagecreatetruecolor(max(1, (int) round($w * $r)), max(1, (int) round($h * $r)));
-                imagealphablending($dst, false);
-                imagesavealpha($dst, true);
-                imagecopyresampled($dst, $src, 0, 0, 0, 0, imagesx($dst), imagesy($dst), $w, $h);
-            }
-            $name = 'p' . date('ymdHis') . bin2hex(random_bytes(3)) . '.webp';
-            if (@imagewebp($dst, UPLOAD_DIR . DIRECTORY_SEPARATOR . $name, 82)) {
-                return $name;
-            }
-        }
-    }
-
-    // Fallback GD nélkül: eredeti formátum mozgatása
-    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime];
-    $name = 'p' . date('ymdHis') . bin2hex(random_bytes(3)) . '.' . $ext;
-    if (!move_uploaded_file($tmp, UPLOAD_DIR . DIRECTORY_SEPARATOR . $name)) {
-        $hiba = 'A képfeltöltés nem sikerült.';
-        return null;
-    }
-    return $name;
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -93,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$hiba && $fe !== UPLOAD_ERR_NO_FILE && $fe !== UPLOAD_ERR_OK) {
             $hiba = 'A főfotó feltöltése meghiúsult — valószínűleg túl nagy a fájl.';
         } elseif (!$hiba && $fe === UPLOAD_ERR_OK) {
-            $foto = ment_foto($_FILES['foto']['tmp_name'], (int) $_FILES['foto']['size'], $hiba);
+            $foto = kep_feldolgozas($_FILES['foto']['tmp_name'], (int) $_FILES['foto']['size'], $hiba);
         }
 
         // További (galéria-)fotók: a meglévőkhöz hozzáfűz, vagy a pipával törölhető
@@ -111,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $err = $_FILES['fotok']['error'][$i] ?? UPLOAD_ERR_NO_FILE;
                 if ($err === UPLOAD_ERR_NO_FILE) continue;
                 if ($err !== UPLOAD_ERR_OK) { $hiba = 'A galériafotó feltöltése meghiúsult — valószínűleg túl nagy a fájl.'; break; }
-                $fn = ment_foto($_FILES['fotok']['tmp_name'][$i], (int) $_FILES['fotok']['size'][$i], $hiba);
+                $fn = kep_feldolgozas($_FILES['fotok']['tmp_name'][$i], (int) $_FILES['fotok']['size'][$i], $hiba);
                 if ($fn) $fotokLista[] = $fn; else break;
             }
         }
@@ -130,6 +85,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, cikkszam, motorkod, statusz, ar, foto, fotok, aktiv) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
                     ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $foto, $fotokStr, tf($aktiv)]);
             }
+            if (isset($_POST['save_new'])) {
+                // Sticky mezők: a következő „Új alkatrész" űrlap ezekkel nyílik
+                $_SESSION['sticky_parts'] = [
+                    'kategoria' => $kategoria,
+                    'jarmu' => $jarmu,
+                    'tipus' => $tipus,
+                    'motorkod' => $motorkod,
+                ];
+                header('Location: /admin/parts.php?uj=1&mentve=1');
+                exit;
+            }
             header('Location: /admin/parts.php');
             exit;
         }
@@ -141,6 +107,10 @@ if (isset($_GET['szerkeszt'])) {
     $st = $pdo->prepare('SELECT * FROM parts WHERE id = ?');
     $st->execute([(int) $_GET['szerkeszt']]);
     $edit = $st->fetch() ?: null;
+}
+// Új tételnél az utolsó mentés mezői előtöltve (sticky)
+if (!$edit && isset($_GET['uj']) && !empty($_SESSION['sticky_parts'])) {
+    $edit = $_SESSION['sticky_parts'];
 }
 $showForm = $edit || isset($_GET['uj']) || $hiba;
 $sorok = $pdo->query('SELECT * FROM parts ORDER BY letrehozva DESC')->fetchAll();
@@ -156,11 +126,12 @@ require __DIR__ . '/../../inc/adminnav.php';
 
   <?php if ($showForm): ?>
   <div class="panel">
-    <h3><?= $edit ? 'Szerkesztés #' . (int)$edit['id'] : 'Új alkatrész' ?></h3>
+    <h3><?= ($edit['id'] ?? 0) ? 'Szerkesztés #' . (int)$edit['id'] : 'Új alkatrész' ?></h3>
     <form class="aform" method="post" enctype="multipart/form-data">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="save">
       <input type="hidden" name="id" value="<?= (int)($edit['id'] ?? 0) ?>">
+      <?php if (isset($_GET['mentve'])): ?><div class="note" style="color:var(--accent,#1e7d32)">Mentve! A típus/motor/kategória megmaradt — folytathatod a következő tétellel.</div><?php endif; ?>
       <div class="field"><label class="mono">Kategória *</label>
         <select name="kategoria">
           <?php foreach ($katNev as $k => $n): ?>
@@ -213,6 +184,7 @@ require __DIR__ . '/../../inc/adminnav.php';
       <label class="check"><input type="checkbox" name="aktiv" <?= !$edit || istrue($edit['aktiv']) ? 'checked' : '' ?>> Látható az oldalon</label>
       <div class="form-row">
         <button class="btn solid" type="submit">Mentés</button>
+        <button class="btn ghost" type="submit" name="save_new" value="1">Mentés + új tétel</button>
         <a class="btn ghost" href="/admin/parts.php">Mégse</a>
       </div>
     </form>
