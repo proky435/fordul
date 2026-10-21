@@ -39,11 +39,14 @@ require __DIR__ . '/../inc/fejlec.php';
       <p class="how mono">KÜLDJ E-MAILT A <b>fordautobonto@gmail.com</b> CÍMRE: <b>neved + Fordod alvázszáma + „REGISZTRÁCIÓ"</b> — és máris regisztrált ügyfelünk vagy.</p>
     </div>
     <ol>
-      <li>Vásárláskor árengedményben részesülhetsz</li>
+      <li>Vásárláskor árengedményben részesülhetsz — az eddigi vásárlásaid alapján</li>
+      <li>Árgarancia: az érdeklődéstől számított 30 napig a megadott ár érvényes</li>
       <li>Nem csak 3 napos beszerelési, hanem 1 vagy akár 3 hónap garancia az üzletünkben vásárolt, szervizünkben beszerelt alkatrészekre</li>
+      <li>Utánvételes kiszállítás az ország bárhova — az áru értékétől függően akár díjmentes szállítással</li>
+      <li>Csere- vagy bérautó kedvezményes áron, amíg a Fordod szervizünkben áll</li>
+      <li>Autómentés Magyarország bármely pontja és Budapest között, kedvezményes áron</li>
+      <li>Műszaki vizsga esedékességéről kérésed szerint előre értesítünk</li>
       <li>Aktuális kedvezményes vásárlási és szervizlehetőségekről első kézből értesülhetsz</li>
-      <li>Számos személyre szabott kedvezmény</li>
-      <li>A regisztráció ingyenes — a kedvezmények viszont maradnak</li>
     </ol>
   </div>
 </section>
@@ -52,12 +55,17 @@ require __DIR__ . '/../inc/fejlec.php';
   <div class="wrap">
     <div class="two">
       <div class="panel">
+        <h3>Szolgáltatásaink</h3>
+        <p>Ford alkatrész-értékesítésen és bontáson túl: <strong>végleges kivonatás a forgalomból bontási igazolással</strong>, autómentés országszerte, csere-/bérautó regisztrált ügyfeleknek, Ford motorolajok és fagyálló hűtőfolyadékok, felnik bontásból és újonnan.</p>
+      </div>
+      <div class="panel">
         <h3>Visszajelzés</h3>
         <p>Az Ön észrevételei segítenek abban, hogy folyamatosan fejlesszük szolgáltatásainkat — visszajelzéseket mindig szívesen fogadunk, írjon bátran a fordautobonto@gmail.com címre.</p>
       </div>
       <div class="panel">
         <h3>Gyere be hozzánk</h3>
         <p>Személyesen is szívesen látunk minden érdeklődőt és Ford-tulajdonost alkatrész-üzletünkben: 1186 Budapest, Besence u. 8. Hétfő–csütörtök 8:30–17:00, péntek 8:30–14:00 (pénteken csak telefonos egyeztetéssel).</p>
+        <p>Kérdéseddel, kéréseddel fordulj bizalommal <strong>Czinkóczi Zoltán</strong> vagy <strong>Horváth Zoltán</strong> kollégáinkhoz.</p>
       </div>
     </div>
   </div>

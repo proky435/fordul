@@ -128,7 +128,7 @@ function pcard(array $p): void
         <a class="chip<?= $jar === 'haszon' ? ' sel' : '' ?>" href="<?= e(plink($q, $kat, 'haszon', 1)) ?>">HASZONGÉPJÁRMŰ</a>
       </div>
     </div>
-    <p class="note mono" style="font-size:11px;letter-spacing:.5px;margin-top:8px">ÁTVÉTEL: SZEMÉLYESEN A BESENCE U. 8-BAN · POSTÁZÁS / FUTÁR TELEFONOS EGYEZTETÉSSEL</p>
+    <p class="note mono" style="font-size:11px;letter-spacing:.5px;margin-top:8px">ÁTVÉTEL: SZEMÉLYESEN A BESENCE U. 8-BAN · UTÁNVÉTES KISZÁLLÍTÁS ORSZÁGOSAN (ÉRTÉKTŐL FÜGGŐEN AKÁR DÍJMENTES)</p>
 
     <?php if (!$lapozott): ?>
 

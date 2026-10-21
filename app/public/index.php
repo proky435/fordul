@@ -52,7 +52,7 @@ try {
   <span class="stamp">Bevizsgált ✓</span>
   <span class="stamp">Egyedi jelöléssel</span>
   <span class="stamp">1–3 hónap garancia</span>
-  <span class="stamp">Személyes átvétel / posta egyeztetéssel</span>
+  <span class="stamp">Személyes átvétel / utánvétes kiszállítás</span>
 </div>
 
 <section>
@@ -196,11 +196,11 @@ try {
       <p class="how mono">KÜLDJ E-MAILT: <b>név + alvázszám + „REGISZTRÁCIÓ"</b> → fordautobonto@gmail.com</p>
     </div>
     <ol>
-      <li>Vásárláskori árengedmény</li>
+      <li>Vásárláskori árengedmény + 30 napos árgarancia</li>
       <li>3 nap helyett 1–3 hónap garancia nálunk szerelt alkatrészre</li>
-      <li>Akciós vásárlási és szervizlehetőségek első kézből</li>
-      <li>Személyre szabott kedvezmények</li>
-      <li>A regisztráció ingyenes — a kedvezmények viszont maradnak</li>
+      <li>Utánvétes kiszállítás országosan, akár díjmentesen</li>
+      <li>Csere-/bérautó és autómentés kedvezménnyel</li>
+      <li>Műszaki-vizsga emlékeztető, akciók első kézből</li>
     </ol>
   </div>
 </section>

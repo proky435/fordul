@@ -176,5 +176,22 @@ INSERT INTO tipusok (nev, motorkod, jarmu) VALUES
   ('Transit MK7 2006–2013', '', 'haszon'),
   ('Transit Custom 2013–', '', 'haszon'),
   ('Ranger 2012–', '', 'haszon'),
-  ('Tourneo Connect 2014–', '', 'haszon')
+  ('Tourneo Connect 2014–', '', 'haszon'),
+  ('Scorpio 1994–1998', '', 'szemely'),
+  ('Sierra 1982–1993', '', 'szemely'),
+  ('Escort MK5/MK6 1990–2002', '', 'szemely'),
+  ('Puma 1997–2002', 'MHA/MHB', 'szemely'),
+  ('Fiesta Courier', 'F6JA', 'haszon')
 ON CONFLICT (nev) DO NOTHING;
+
+-- Régi weboldal termékkörei (motorolaj, fagyálló, felnik)
+INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, ar, statusz, aktiv)
+SELECT * FROM (VALUES
+  ('gyari',   'szemely', 'Univerzális Ford', 'Ford Formula F 5W-30 motorolaj (5 l)', 14900, 'raktaron', TRUE),
+  ('gyari',   'szemely', 'Univerzális Ford', 'Ford fagyálló hűtőfolyadék koncentrátum (5 l)', 9900, 'raktaron', TRUE),
+  ('gyari',   'haszon',  'Transit MK7/MK8',  'Ford motorolaj 10W-40 Transithez (5 l)', 12900, 'raktaron', TRUE),
+  ('bontott', 'szemely', 'Univerzális Ford', 'Ford alufelni-szett (4 db, több méret)', 45000, 'raktaron', TRUE),
+  ('bontott', 'szemely', 'Univerzális Ford', 'Ford acélfelni (15"/16")', 6000, 'raktaron', TRUE),
+  ('bontott', 'szemely', 'Univerzális Ford', 'Ford felni-dísztárcsa', 2500, 'raktaron', TRUE)
+) AS v(kategoria, jarmu, tipus, megnevezes, ar, statusz, aktiv)
+WHERE NOT EXISTS (SELECT 1 FROM parts WHERE megnevezes = v.megnevezes);

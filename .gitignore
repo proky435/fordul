@@ -11,3 +11,6 @@ app/public/uploads/*
 
 # adatbázis-mentések
 backups/
+
+# A régi Webnode export forrásanyagként — nem része az alkalmazásnak
+oldsite/

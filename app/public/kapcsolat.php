@@ -16,6 +16,7 @@ require __DIR__ . '/../inc/fejlec.php';
         <h3>Elérhetőségek</h3>
         <div class="contact-grid">
           <div class="cell"><div class="lbl mono">Cím</div><div class="val">Autó-Fordul Kft.<br>1186 Budapest, Besence u. 8.</div></div>
+          <div class="cell"><div class="lbl mono">Kapcsolattartók</div><div class="val">Czinkóczi Zoltán<br>Horváth Zoltán</div></div>
           <div class="cell"><div class="lbl mono">Telefon</div><div class="val"><a href="tel:+3612903903">+36 1 290 3903</a><br><a href="tel:+36705821102">+36 70 582 1102</a><br><a href="tel:+36309413921">+36 30 941 3921</a></div></div>
           <div class="cell"><div class="lbl mono">E-mail</div><div class="val"><a href="mailto:fordautobonto@gmail.com">fordautobonto@gmail.com</a></div></div>
           <div class="cell"><div class="lbl mono">Nyitvatartás</div><div class="val">Hétfő–Csütörtök 8:30–17:00<br>Péntek 8:30–14:00</div></div>
