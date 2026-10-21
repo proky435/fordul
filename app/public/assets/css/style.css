@@ -299,7 +299,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
   font-family:"IBM Plex Mono";font-size:11px;color:var(--ph-ink);letter-spacing:.12em;margin-top:16px;
 }
 .photo-ph{height:190px;background:repeating-linear-gradient(45deg,var(--bg) 0 12px,var(--panel) 12px 24px)}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:16px}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 .photos img{aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line);display:block}
 .photos .photo-ph{height:auto;aspect-ratio:4/3;margin-top:0;font-size:9.5px;text-align:center;padding:0 8px}
 .map-ph{min-height:220px;padding:0;overflow:hidden}
@@ -336,6 +336,10 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 .pcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:16px;display:flex;flex-direction:column;gap:8px}
 .pcard .thumb{height:120px;border:1px dashed var(--ph-line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"IBM Plex Mono";font-size:10px;color:var(--ph-ink);letter-spacing:.1em}
 .pcard .thumb img{width:100%;height:100%;object-fit:cover}
+.kapcs{display:flex;flex-direction:column}
+.kapcs .request{flex:1;display:flex}
+.kapcs .request form{display:flex!important;flex-direction:column;flex:1;gap:14px;width:100%}
+.kapcs textarea{flex:1;min-height:140px}
 .picon{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut)}
 .picon-svg svg{width:64px;height:64px;opacity:.5}
 .picon-t{font-size:10px;letter-spacing:.18em;opacity:.6}

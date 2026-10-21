@@ -17,6 +17,12 @@ require __DIR__ . '/../inc/fejlec.php';
         <p>Az Autó-Fordul Kft autóbontóként és Ford-alkatrész üzletként működik 2003 óta. Cégünk kizárólagosan Ford típusú gépjárművek javítására szakosodott, és Ford típusú gépjárművek bontásával is foglalkozunk.</p>
         <p>Az EU-ból érkező Fordok bontása során kinyert használt alkatrészeket minden esetben bevizsgálás után, egyedi jelöléssel ellátva, 1–3 hónap garanciával értékesítjük üzletünkben. Legnépszerűbb típusaink a Mondeo, a Focus és a Fiesta, de más Ford típusokhoz is forgalmazunk alkatrészeket.</p>
         <p>Mindig minőségi, megbízható, eredeti gyári Ford alkatrészek eladására törekszünk, és folyamatosan bővítjük a kínálatot.</p>
+        <div class="contact-grid" style="margin-top:22px">
+          <div class="cell"><div class="lbl mono">Alapítás</div><div class="val">2003 — több mint két évtized Ford</div></div>
+          <div class="cell"><div class="lbl mono">Szakosodás</div><div class="val">100% Ford személy- és haszongépjármű</div></div>
+          <div class="cell"><div class="lbl mono">Garancia</div><div class="val">Bevizsgálva, jelölve, 1–3 hónap</div></div>
+          <div class="cell"><div class="lbl mono">Árgarancia</div><div class="val">Érdeklődéstől 30 napig érvényes ár</div></div>
+        </div>
       </div>
       <div class="panel">
         <h3>Szerviz, ahol értenek hozzá.</h3>
@@ -26,6 +32,7 @@ require __DIR__ . '/../inc/fejlec.php';
           <?= foto('csapat.jpg', 'A csapat', '[ FOTÓ — CSAPAT ]') ?>
           <?= foto('muhely.jpg', 'A műhely', '[ FOTÓ — MŰHELY ]') ?>
           <?= foto('szerviz.jpg', 'Szerviz', '[ FOTÓ — SZERVIZ ]') ?>
+          <?= foto('alkatresz.jpg', 'Alkatrész-készlet', '[ FOTÓ — ALKATRÉSZ ]') ?>
         </div>
       </div>
     </div>

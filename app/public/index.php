@@ -245,6 +245,7 @@ try {
           <?= foto('uzlet.jpg', 'Az üzlet', '[ FOTÓ — ÜZLET ]') ?>
           <?= foto('raktar.jpg', 'Az alkatrész-raktár', '[ FOTÓ — RAKTÁR ]') ?>
           <?= foto('udvar.jpg', 'A bontóudvar', '[ FOTÓ — UDVAR ]') ?>
+          <?= foto('munka.jpg', 'Munka a szervizben', '[ FOTÓ — MUNKA ]') ?>
         </div>
       </div>
       <div class="panel">

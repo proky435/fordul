@@ -24,7 +24,7 @@ require __DIR__ . '/../inc/fejlec.php';
         <p class="mono" style="margin-top:18px;font-size:12px;color:var(--stamp-ink);border:1px dashed var(--stamp-ink);padding:10px 12px">! PÉNTEKEN CSAK TELEFONOS EGYEZTETÉSSEL: +36 30 941 3921</p>
         <div class="map-ph"><iframe title="Térkép — Besence utca 8." src="https://www.google.com/maps?q=Besence%20utca%208%2C%201186%20Budapest&output=embed" loading="lazy"></iframe></div>
       </div>
-      <div class="panel">
+      <div class="panel kapcs">
         <h3>Üzenj nekünk</h3>
         <p>Írd meg, milyen alkatrészt keresel — alvázszámmal együtt — vagy kérdezz bármit.</p>
         <div class="request" style="padding:20px;margin-top:12px">
