@@ -87,6 +87,7 @@
     var chips = document.querySelectorAll('.pf-chips .chip');
     var noRes = document.getElementById('pnoresult');
     var jar = '';
+    var pmoreBtns = document.querySelectorAll('.pmore');
     function pfilter() {
       var q = pker.value.trim().toLowerCase();
       var filtering = q !== '' || jar !== '';
@@ -99,8 +100,15 @@
         if (show) n++;
       });
       if (noRes) noRes.style.display = n ? 'none' : 'block';
+      // Szűrés közben minden találat látszik — a „mutasd mindet" gomb felesleges
+      pmoreBtns.forEach(function (btn) {
+        var p = btn._pmoreP || (btn._pmoreP = btn.closest('p'));
+        if (!p) return;
+        p.style.display = filtering ? 'none'
+          : (p.previousElementSibling && p.previousElementSibling.dataset.collapsed === '1' ? '' : 'none');
+      });
     }
-    document.querySelectorAll('.pmore').forEach(function (btn) {
+    pmoreBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var list = btn.closest('p').previousElementSibling;
         if (list && list.classList.contains('plist')) {
