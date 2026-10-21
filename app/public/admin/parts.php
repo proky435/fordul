@@ -20,14 +20,12 @@ function ment_foto(string $tmp, int $size, ?string &$hiba): ?string
     if (function_exists('imagecreatefromstring')) {
         $src = @imagecreatefromstring((string) file_get_contents($tmp));
         if ($src) {
-            if (function_exists('exif_read_data') && $mime === 'image/jpeg') {
+            if (function_exists('exif_read_data') && function_exists('imagerotate') && $mime === 'image/jpeg') {
                 $o = (@exif_read_data($tmp) ?: [])['Orientation'] ?? 1;
-                $src = match ((int) $o) {
-                    3 => imagerotate($src, 180, 0),
-                    6 => imagerotate($src, -90, 0),
-                    8 => imagerotate($src, 90, 0),
-                    default => $src,
-                };
+                $deg = match ((int) $o) { 3 => 180, 6 => -90, 8 => 90, default => 0 };
+                if ($deg !== 0 && ($rot = @imagerotate($src, $deg, 0)) !== false) {
+                    $src = $rot;
+                }
             }
             [$w, $h] = [imagesx($src), imagesy($src)];
             $r = min(1, 1600 / max($w, $h));
