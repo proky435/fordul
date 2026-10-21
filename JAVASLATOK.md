@@ -9,7 +9,7 @@
 - [ ] **Üzenet-státusz** az admin Üzeneteknél: Új → Folyamatban → Kész.
 - [ ] **Facebook-megosztás OG-képpel** oldalanként/alkatrészenként.
 - [ ] **Kereső a kezdőlapra** (hero-blokkba is).
-- [ ] **CSV export** az alkatrész-listáról az adminból (backup / nyomtatás).
+- [x] **CSV export** az alkatrész-listáról az adminból *(import-kompatibilis oszlopsorrend + statusz/aktiv, UTF-8 BOM Excelhez)*
 - [x] **Lightbox a fotókhoz + több fotó alkatrészenként** *(2026-10-21)*
 - [x] **Alkatrész „mutasd mindet" lapozás** *(9/db, szűrő kompatibilis)*
 

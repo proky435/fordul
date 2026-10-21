@@ -105,6 +105,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// CSV export — ugyanaz az oszlopsorrend, mint az import (round-trip kompatibilis)
+if (isset($_GET['export'])) {
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="alkatreszek-' . date('Ymd-Hi') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM az Excelhez
+    fputcsv($out, ['megnevezes', 'tipus', 'ar', 'kategoria', 'jarmu', 'cikkszam', 'motorkod', 'foto', 'statusz', 'aktiv'], ';');
+    foreach ($pdo->query('SELECT * FROM parts ORDER BY letrehozva DESC') as $r) {
+        fputcsv($out, [
+            $r['megnevezes'], $r['tipus'], $r['ar'] ?? '', $r['kategoria'], $r['jarmu'],
+            $r['cikkszam'], $r['motorkod'], $r['foto'] ?? '', $r['statusz'], istrue($r['aktiv']) ? 1 : 0,
+        ], ';');
+    }
+    exit;
+}
+
 $edit = null;
 if (isset($_GET['szerkeszt'])) {
     $st = $pdo->prepare('SELECT * FROM parts WHERE id = ?');
@@ -194,10 +210,14 @@ require __DIR__ . '/../../inc/adminnav.php';
     <?= tipus_datalist($pdo) ?>
   </div>
   <?php else: ?>
-  <p style="margin-bottom:18px"><a class="btn solid" href="/admin/parts.php?uj=1">+ Új alkatrész</a></p>
+  <p style="margin-bottom:18px"><a class="btn solid" href="/admin/parts.php?uj=1">+ Új alkatrész</a> <a class="btn ghost" href="/admin/parts.php?export=1">CSV export</a></p>
   <?php endif; ?>
 
   <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="mono" style="font-size:12px;color:var(--mut)"><?= count($sorok) ?> tétel</span>
+      <a class="btn ghost small" href="/admin/parts.php?export=1">CSV export ↓</a>
+    </div>
     <table class="atable">
       <thead><tr><th></th><th>Megnevezés</th><th>Kategória</th><th>Jármű</th><th>Típus</th><th>Ár</th><th>Státusz</th><th></th></tr></thead>
       <tbody>
