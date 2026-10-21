@@ -7,6 +7,9 @@ RUN apt-get update \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
+RUN printf "upload_max_filesize = 25M\npost_max_size = 64M\nmemory_limit = 256M\nmax_file_uploads = 20\n" \
+    > /usr/local/etc/php/conf.d/uploads.ini
+
 COPY app/ /var/www/app/
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/app/public

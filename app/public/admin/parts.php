@@ -91,7 +91,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $foto = null;
-        if (!$hiba && !empty($_FILES['foto']['name'])) {
+        $fe = $_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE;
+        if (!$hiba && $fe !== UPLOAD_ERR_NO_FILE && $fe !== UPLOAD_ERR_OK) {
+            $hiba = 'A főfotó feltöltése meghiúsult — valószínűleg túl nagy a fájl.';
+        } elseif (!$hiba && $fe === UPLOAD_ERR_OK) {
             $foto = ment_foto($_FILES['foto']['tmp_name'], (int) $_FILES['foto']['size'], $hiba);
         }
 
@@ -105,9 +108,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $fotokLista = isset($_POST['fotok_torles'])
             ? []
             : array_values(array_filter(array_map('trim', explode(',', $fotokDb))));
-        if (!$hiba && !empty($_FILES['fotok']['name'][0])) {
+        if (!$hiba && !empty($_FILES['fotok']['name'])) {
             foreach ($_FILES['fotok']['name'] as $i => $n) {
-                if ($n === '') continue;
+                $err = $_FILES['fotok']['error'][$i] ?? UPLOAD_ERR_NO_FILE;
+                if ($err === UPLOAD_ERR_NO_FILE) continue;
+                if ($err !== UPLOAD_ERR_OK) { $hiba = 'A galériafotó feltöltése meghiúsult — valószínűleg túl nagy a fájl.'; break; }
                 $fn = ment_foto($_FILES['fotok']['tmp_name'][$i], (int) $_FILES['fotok']['size'][$i], $hiba);
                 if ($fn) $fotokLista[] = $fn; else break;
             }
