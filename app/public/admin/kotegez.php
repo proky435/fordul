@@ -21,7 +21,7 @@ $preset = [
 $d = null;
 if (isset($_GET['d']) || isset($_POST['d'])) {
     $id = (int) ($_GET['d'] ?? $_POST['d']);
-    $st = $pdo->prepare('SELECT * FROM dismantling WHERE id = ?');
+    $st = $pdo->prepare('SELECT d.*, t.jarmu AS reg_jarmu, t.motorkod AS reg_motorkod FROM dismantling d LEFT JOIN tipusok t ON t.nev = d.tipus WHERE d.id = ?');
     $st->execute([$id]);
     $d = $st->fetch() ?: null;
 }
@@ -109,14 +109,14 @@ require __DIR__ . '/../../inc/adminnav.php';
       <div class="field"><label class="mono">Járműtípus</label>
         <select name="jarmu">
           <option value="szemely">Személyautó</option>
-          <option value="haszon"<?= preg_match('/transit|connect|ranger|custom/i', $d['tipus']) ? ' selected' : '' ?>>Haszongépjármű</option>
+          <option value="haszon"<?= ($d['reg_jarmu'] ?? '') === 'haszon' ? ' selected' : '' ?>>Haszongépjármű</option>
         </select>
       </div>
       <div class="field"><label class="mono">Ford típus (rákerül minden tételre)</label>
-        <input name="tipus" list="fordtipusok" value="<?= e(trim($d['tipus'] . ($d['evjarat'] ? ' ' . $d['evjarat'] : ''))) ?>">
+        <input name="tipus" list="fordtipusok" value="<?= e($d['tipus']) ?>">
       </div>
       <div class="field"><label class="mono">Motorkód / váltókód</label>
-        <input name="motorkod" value="<?= e($d['motor'] ?? '') ?>" placeholder="pl. UFBA">
+        <input name="motorkod" value="<?= e($d['motor'] ?: ($d['reg_motorkod'] ?? '')) ?>" placeholder="pl. UFBA">
       </div>
       <div class="field"><label class="mono">OEM cikkszám-előtag (opcionális)</label>
         <input name="cikkszam" placeholder="pl. 7M5M-… — ha minden tételnek ugyanaz a szériája">
