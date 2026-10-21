@@ -149,3 +149,32 @@ SELECT * FROM (VALUES
   ('pentek','Bíró Norbert','biro.norbert@gmail.com','','13:30 körül','Fiesta MK7 hátsó lökhárító — délutánra jönnék érte, még jó?', TRUE, now() - interval '2 days')
 ) AS v(forma, nev, elerhetoseg, vin, tipus, uzenet, olvasott, letrehozva)
 WHERE NOT EXISTS (SELECT 1 FROM messages);
+
+-- ============ TÍPUS-REGISZTER ============
+-- Kanonikus modellek + motorkódok (a bootstrap a meglévő tipus-értékeket
+-- is betölti, ez a lista az alap-regisztert egészíti ki)
+INSERT INTO tipusok (nev, motorkod, jarmu) VALUES
+  ('Focus MK1 1998–2004', 'FYDA', 'szemely'),
+  ('Focus MK2 2004–2010', 'HXDA', 'szemely'),
+  ('Focus MK3 2011–2018', 'T1DA / UFDB', 'szemely'),
+  ('Ford Focus MK4 2018–', 'ZTDG', 'szemely'),
+  ('Mondeo MK3 2000–2007', 'HJBA', 'szemely'),
+  ('Mondeo MK4 2007–2014', 'UFBA / QXBA', 'szemely'),
+  ('Mondeo MK5 2015–', 'T8CA', 'szemely'),
+  ('Fiesta MK6 2002–2008', 'F6JA', 'szemely'),
+  ('Fiesta MK7 2008–2017', 'SNJA / UGJA', 'szemely'),
+  ('Ka MK1 1996–2008', 'J4D', 'szemely'),
+  ('C-Max 2003–2010', 'G8DA', 'szemely'),
+  ('Kuga MK1 2008–2012', 'G6DG', 'szemely'),
+  ('Kuga MK2 2013–2019', 'T7MA', 'szemely'),
+  ('S-Max 2006–2015', 'QXBA', 'szemely'),
+  ('Galaxy MK2 2006–2015', 'QXBA', 'szemely'),
+  ('EcoSport 2014–2017', 'YYJB', 'szemely'),
+  ('B-Max 2012–2017', 'SPJD', 'szemely'),
+  ('Fusion 2002–2012', 'FUJA', 'szemely'),
+  ('Transit Connect', '', 'haszon'),
+  ('Transit MK7 2006–2013', '', 'haszon'),
+  ('Transit Custom 2013–', '', 'haszon'),
+  ('Ranger 2012–', '', 'haszon'),
+  ('Tourneo Connect 2014–', '', 'haszon')
+ON CONFLICT (nev) DO NOTHING;
