@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /uzenet.php
+
+# A domain élesítése után állítsd be a Sitemap sort:
+# Sitemap: https://www.fordbonto-fordalkatresz.hu/sitemap.xml

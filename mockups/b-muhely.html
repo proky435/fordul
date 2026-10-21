@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autó-Fordul Kft — vázlat B (műhely)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14161a;
+    --panel:#1c1f26;
+    --panel2:#22262f;
+    --edge:#343a45;
+    --amber:#f5a800;
+    --amber2:#ffc94d;
+    --txt:#e8eaee;
+    --mut:#8d97a5;
+    --ford:#4d8fd6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Archivo",Arial,sans-serif;color:var(--txt);background:var(--bg);
+    background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:22px 22px;line-height:1.5;
+  }
+  .mono{font-family:"IBM Plex Mono",Consolas,monospace}
+  .osw{font-family:"Oswald","Arial Narrow",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .hazard{
+    height:8px;
+    background:repeating-linear-gradient(45deg,var(--amber) 0 14px,#101216 14px 28px);
+  }
+
+  .switch{position:fixed;bottom:14px;right:14px;z-index:99;background:var(--panel);border:1px solid var(--edge);padding:8px 12px;font-size:12px;color:var(--txt)}
+  .switch a{margin:0 4px;text-decoration:none;color:var(--amber)}
+  .switch .on{font-weight:700}
+
+  /* --- felső csík --- */
+  .topbar{background:#0e1013;border-bottom:1px solid var(--edge);font-size:12px;color:var(--mut);letter-spacing:.05em}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 24px;flex-wrap:wrap}
+  .topbar b{color:var(--amber)}
+
+  /* --- figyelmeztetés --- */
+  .notice{background:repeating-linear-gradient(45deg,#241c05 0 18px,#191407 18px 36px);border-bottom:1px solid var(--amber)}
+  .notice .wrap{display:flex;gap:14px;align-items:center;padding:11px 24px;font-size:13.5px;color:var(--amber2)}
+  .notice .tag{
+    font-family:"IBM Plex Mono";font-size:11px;font-weight:600;background:var(--amber);color:#14161a;
+    padding:3px 9px;white-space:nowrap;letter-spacing:.1em;
+  }
+  .notice a{color:#fff;font-weight:600}
+
+  /* --- fejléc --- */
+  header.site{background:#101216;border-bottom:1px solid var(--edge)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px}
+  .brand .name{font-family:"Oswald";font-size:26px;font-weight:700;letter-spacing:.04em;color:#fff;text-transform:uppercase;line-height:1}
+  .brand .name em{font-style:normal;color:var(--amber)}
+  .brand .sub{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+  nav.main ul{display:flex;gap:2px;list-style:none;flex-wrap:wrap}
+  nav.main a{
+    display:block;text-decoration:none;color:var(--mut);
+    font-family:"Oswald";font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;
+    padding:8px 14px;border-bottom:3px solid transparent;
+  }
+  nav.main a:hover{color:#fff}
+  nav.main a.sel{color:var(--amber);border-bottom-color:var(--amber)}
+
+  /* --- hero --- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--edge)}
+  .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:64px 24px 52px;align-items:center;position:relative;z-index:1}
+  .hero .kicker{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+  .hero h1{
+    font-family:"Oswald";font-weight:700;text-transform:uppercase;
+    font-size:clamp(40px,5.6vw,68px);line-height:1;color:#fff;margin:14px 0 18px;
+    text-shadow:4px 4px 0 rgba(0,0,0,.4);
+  }
+  .hero h1 .turn{color:var(--amber);position:relative;display:inline-block}
+  .hero h1 .turn::after{
+    content:"";position:absolute;inset:-14px -18px;border:2px dashed rgba(245,168,0,.5);border-radius:50%;
+    animation:spin 18s linear infinite;pointer-events:none;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero p.lead{font-size:17px;max-width:46ch;color:#b8c0cb}
+  .hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:14px;font-weight:600;
+    padding:12px 22px;text-decoration:none;
+  }
+  .btn.solid{background:var(--amber);color:#14161a}
+  .btn.ghost{color:#fff;border:2px solid var(--edge)}
+  .btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .hero .plate{
+    background:var(--panel);border:1px solid var(--edge);padding:18px;position:relative;
+  }
+  .hero .plate .riv{position:absolute;width:7px;height:7px;border-radius:50%;background:#3d4450;border:1px solid #0c0e10}
+  .hero .plate .riv:nth-child(1){top:6px;left:6px}
+  .hero .plate .riv:nth-child(2){top:6px;right:6px}
+  .hero .plate .riv:nth-child(3){bottom:6px;left:6px}
+  .hero .plate .riv:nth-child(4){bottom:6px;right:6px}
+  .hero .plate figcaption{font-family:"IBM Plex Mono";font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px;letter-spacing:.12em}
+
+  /* --- pecsétek --- */
+  .stamps{padding:34px 24px 8px;display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+  .stamp{
+    font-family:"Oswald";font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber);border:2px solid var(--amber);padding:9px 20px;
+    transform:rotate(-3deg);opacity:.92;
+    mask-image:radial-gradient(circle at 30% 50%,#000 60%,rgba(0,0,0,.6));
+  }
+  .stamp:nth-child(2){transform:rotate(2deg)}
+  .stamp:nth-child(3){transform:rotate(-1.5deg)}
+
+  /* --- szekciók --- */
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head .no{font-family:"IBM Plex Mono";font-size:13px;color:var(--amber);letter-spacing:.2em}
+  .sec-head h2{
+    font-family:"Oswald";font-size:30px;font-weight:600;text-transform:uppercase;color:#fff;letter-spacing:.05em;
+    border-left:8px solid var(--amber);padding-left:14px;
+  }
+  .sec-head .hint{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);margin-left:auto;letter-spacing:.12em}
+
+  /* --- lemez kártyák --- */
+  .tags{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tag-card{
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--edge);position:relative;padding:24px 22px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .tag-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(90deg,var(--amber) 0 22px,transparent 22px 30px);
+    opacity:.9;
+  }
+  .tag-card .code{font-family:"IBM Plex Mono";font-size:11px;color:var(--amber);letter-spacing:.14em;margin-top:6px}
+  .tag-card h3{font-family:"Oswald";font-size:23px;font-weight:600;text-transform:uppercase;color:#fff}
+  .tag-card p{font-size:14px;color:#a7b0bc}
+  .tag-card .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .chip{font-family:"IBM Plex Mono";font-size:10.5px;border:1px solid var(--edge);background:#101216;padding:4px 10px;color:var(--mut);letter-spacing:.08em}
+
+  /* --- űrlap --- */
+  .request{background:var(--panel);border:1px solid var(--edge);border-left:6px solid var(--amber);padding:30px;position:relative}
+  .request .demo{
+    position:absolute;top:-11px;right:18px;background:var(--bg);
+    font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.14em;color:var(--mut);
+    border:1px dashed var(--edge);padding:2px 8px;
+  }
+  .request form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end}
+  .field label{display:block;font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+  .field input{
+    width:100%;padding:11px 12px;border:1px solid var(--edge);background:#101216;
+    font-family:"IBM Plex Mono";font-size:13px;color:var(--txt);
+  }
+  .field input:focus{outline:none;border-color:var(--amber)}
+  .request .note{grid-column:1/-1;font-size:12px;color:var(--mut);font-family:"IBM Plex Mono"}
+
+  /* --- regisztráció --- */
+  .reg{background:#101216;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+  .reg .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;padding:44px 24px;align-items:center}
+  .reg h2{font-family:"Oswald";font-size:28px;text-transform:uppercase;font-weight:600;line-height:1.15;color:#fff}
+  .reg h2 span{color:var(--amber)}
+  .reg ol{list-style:none;counter-reset:r;display:grid;gap:10px}
+  .reg li{counter-increment:r;font-size:14px;color:#b8c0cb;display:flex;gap:12px;align-items:baseline;border-left:2px solid var(--edge);padding-left:12px}
+  .reg li::before{content:"/" counter(r,decimal-leading-zero);font-family:"IBM Plex Mono";font-size:11px;color:var(--amber)}
+  .reg .how{font-family:"IBM Plex Mono";font-size:12px;margin-top:16px;color:var(--mut)}
+  .reg .how b{color:var(--amber)}
+
+  /* --- panelek --- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .panel{background:var(--panel);border:1px solid var(--edge);padding:26px;position:relative}
+  .panel h3{font-family:"Oswald";font-size:20px;text-transform:uppercase;color:#fff;margin-bottom:12px}
+  .panel p{font-size:14px;color:#a7b0bc}
+  .photo-ph{
+    border:1.5px dashed var(--edge);
+    background:repeating-linear-gradient(45deg,#181b21 0 12px,#1e222a 12px 24px);
+    height:190px;display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);letter-spacing:.14em;margin-top:16px;
+  }
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .contact-grid .cell{border-top:3px solid var(--amber);padding-top:8px}
+  .cell .lbl{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  .cell .val{font-size:14px;font-weight:600;margin-top:3px;color:#fff}
+  .map-ph{
+    height:220px;border:1.5px dashed var(--edge);background:#181b21;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);letter-spacing:.14em;margin-top:16px;
+  }
+
+  footer.site{background:#0c0e11;border-top:1px solid var(--edge);margin-top:20px}
+  footer.site .wrap{padding:26px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+  footer.site .mono{font-size:11px;letter-spacing:.12em}
+
+  @media (max-width:900px){
+    .hero-in,.two,.reg .wrap{grid-template-columns:1fr}
+    .tags{grid-template-columns:1fr}
+    .request form{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="switch mono">VÁZLAT: <a href="a-blueprint.html">A</a> · <a class="on" href="b-muhely.html">B</a> · <a href="c-hibrid.html">C</a> · <a href="index.html">összefoglaló</a></div>
+
+<div class="hazard"></div>
+<div class="topbar mono">
+  <div>TEL <b>+36 1 290 3903</b> / <b>+36 70 582 1102</b> / <b>+36 30 941 3921</b></div>
+  <div>MŰSZAK: H–CS 8:30–17:00 · P 8:30–14:00</div>
+</div>
+
+<div class="notice">
+  <div class="wrap">
+    <span class="tag">! PÉNTEK</span>
+    <div>2025.05.01-től pénteken raktározás — vásárlás <strong>csak telefonos egyeztetéssel</strong>: <a href="tel:+36309413921">+36 30 941 3921</a></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <div class="brand">
+      <div class="name osw">Autó-Fordul<em> Kft.</em></div>
+      <div class="sub mono">Ford-bontó // alkatrész // szerviz — 2003</div>
+    </div>
+    <nav class="main">
+      <ul>
+        <li><a class="sel" href="#">Kezdőlap</a></li>
+        <li><a href="#">Alkatrészek</a></li>
+        <li><a href="#">Ingyen adjuk</a></li>
+        <li><a href="#">Rólunk</a></li>
+        <li><a href="#">Kapcsolat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="kicker mono">▚ BUDAPEST XVIII. — BESENCE U. 8. — CSAK FORD</div>
+      <h1>Köszönjük, hogy hozzánk <span class="turn">Fordul!</span></h1>
+      <p class="lead">Ford-specialista autóbontó és alkatrész-üzlet. Minden bontott alkatrész bevizsgálva, egyedi jelöléssel, 1–3 hónap garanciával. Szervizben gépjármű-technikusok.</p>
+      <div class="cta">
+        <a class="btn solid" href="tel:+3612903903">☎ +36 1 290 3903</a>
+        <a class="btn ghost" href="#">Alkatrész-igénylés</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <i class="riv"></i><i class="riv"></i><i class="riv"></i><i class="riv"></i>
+      <svg viewBox="0 0 640 280" width="100%" fill="none" stroke="#f5a800" stroke-width="2">
+        <line x1="30" y1="210" x2="610" y2="210" stroke="#3d4450" stroke-dasharray="6 6" stroke-width="1"/>
+        <path d="M52 192 L74 160 Q104 148 136 146 L168 144 L208 100 Q218 88 250 86 L398 86 Q428 88 444 110 L466 146 L556 150 Q594 153 600 172 L596 194 L566 198"/>
+        <circle cx="160" cy="192" r="34"/><circle cx="160" cy="192" r="14" stroke="#3d4450"/>
+        <circle cx="496" cy="192" r="34"/><circle cx="496" cy="192" r="14" stroke="#3d4450"/>
+        <line x1="52" y1="240" x2="600" y2="240" stroke="#3d4450" stroke-width="1"/>
+        <path d="M52 234 L52 246 M600 234 L600 246" stroke="#3d4450" stroke-width="1"/>
+        <text x="330" y="232" font-family="IBM Plex Mono" font-size="11" fill="#8d97a5" stroke="none">≈ 4 300 – 4 800 mm</text>
+        <text x="30" y="30" font-family="IBM Plex Mono" font-size="12" fill="#f5a800" stroke="none">FORD BONTÁSI VÁZ — 01</text>
+        <text x="30" y="48" font-family="IBM Plex Mono" font-size="10" fill="#8d97a5" stroke="none">KAROSSZÉRIA / FUTÓMŰ / MOTORTÉR — MINDEN DARAB JELÖLVE</text>
+      </svg>
+      <figcaption class="mono">TÉTELEK: BONTOTT // GYÁRI ÚJ // UTÁNGYÁRTOTT</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="stamps">
+  <span class="stamp">Bevizsgált</span>
+  <span class="stamp">Egyedi jelölés</span>
+  <span class="stamp">1–3 hó garancia</span>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">//01</span>
+      <h2>Alkatrész-kínálat</h2>
+      <span class="hint mono">MONDEO · FOCUS · FIESTA · TRANSIT · MINDEN FORD</span>
+    </div>
+    <div class="tags">
+      <article class="tag-card">
+        <div class="code mono">[ BNT-001 ] BONTOTT</div>
+        <h3>Bontott alkatrészek</h3>
+        <p>EU-s bontásból, bevizsgálva, egyedi jelöléssel és garanciával értékesítve.</p>
+        <div class="chips"><span class="chip mono">SZEMÉLY</span><span class="chip mono">HASZONJÁRMŰ</span></div>
+      </article>
+      <article class="tag-card">
+        <div class="code mono">[ OEM-002 ] GYÁRI ÚJ</div>
+        <h3>Gyári új alkatrészek</h3>
+        <p>Eredeti gyári Ford alkatrészek — minőség és megbízhatóság.</p>
+        <div class="chips"><span class="chip mono">SZEMÉLY</span><span class="chip mono">HASZONJÁRMŰ</span></div>
+      </article>
+      <article class="tag-card">
+        <div class="code mono">[ AFT-003 ] UTÁNGYÁRTOTT</div>
+        <h3>Utángyártott újak</h3>
+        <p>Költséghatékony megoldás szinte minden Ford típushoz.</p>
+        <div class="chips"><span class="chip mono">SZEMÉLY</span><span class="chip mono">HASZONJÁRMŰ</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">//02</span>
+      <h2>Alkatrész-igénylés</h2>
+      <span class="hint mono">VIN ALAPÚ AZONOSÍTÁS</span>
+    </div>
+    <div class="request">
+      <span class="demo mono">VÁZLAT — KÉSŐBB KÖTHETŐ KÉSZLET / E-MAIL</span>
+      <form>
+        <div class="field"><label class="mono" for="f-tipus">Ford típusa</label><input id="f-tipus" placeholder="pl. Focus MK3"></div>
+        <div class="field"><label class="mono" for="f-vin">Alvázszám (VIN)</label><input id="f-vin" placeholder="WF0XXXXXXXXXXXXXX"></div>
+        <div class="field"><label class="mono" for="f-part">Keresett alkatrész</label><input id="f-part" placeholder="pl. jobb első lökhárító"></div>
+        <div class="field"><label class="mono" for="f-tel">Név / telefon</label><input id="f-tel" placeholder="Elérhetőség"></div>
+        <button class="btn solid" type="submit">Küldés ►</button>
+        <p class="note">→ fordautobonto@gmail.com · regisztrációhoz elég: név + alvázszám</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="reg">
+  <div class="wrap">
+    <div>
+      <h2>Regisztrált ügyfél? <span>Kedvezmény + hosszabb garancia.</span></h2>
+      <p class="how mono">E-MAIL: <b>NÉV + ALVÁZSZÁM + „REGISZTRÁCIÓ"</b> → fordautobonto@gmail.com</p>
+    </div>
+    <ol>
+      <li>Vásárláskori árengedmény</li>
+      <li>1–3 hónap garancia nálunk szerelt alkatrészre</li>
+      <li>Akciók és szervizlehetőségek első kézből</li>
+      <li>Személyre szabott kedvezmények</li>
+      <li>Sokan már regisztráltak — köztük mi is</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">//03</span>
+      <h2>Rólunk &amp; Kapcsolat</h2>
+      <span class="hint mono">GÉPJÁRMŰ-TECHNIKUS CSAPAT</span>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>Mi értünk Ford-ul.</h3>
+        <p>Kizárólag Fordok javítására és bontására szakosodtunk, 2003 óta. Nem kell értened az autódhoz — vezedd, szeresd, a szakmai részt bízd ránk.</p>
+        <div class="photo-ph">[ FOTÓ — MŰHELY / BONTÓUDVAR ]</div>
+      </div>
+      <div class="panel">
+        <h3>Elérhetőség</h3>
+        <div class="contact-grid">
+          <div class="cell"><div class="lbl mono">Telephely</div><div class="val">1186 Bp., Besence u. 8.</div></div>
+          <div class="cell"><div class="lbl mono">Vonalak</div><div class="val">+36 1 290 3903<br>+36 70 582 1102<br>+36 30 941 3921</div></div>
+          <div class="cell"><div class="lbl mono">Postafiók</div><div class="val">fordautobonto@gmail.com</div></div>
+          <div class="cell"><div class="lbl mono">Műszak</div><div class="val">H–Cs 8:30–17:00<br>P 8:30–14:00</div></div>
+        </div>
+        <div class="map-ph">[ TÉRKÉP — BESENCE U. 8. ]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>AUTÓ-FORDUL KFT.</strong> — „Köszönjük, hogy hozzánk Fordul!"</div>
+    <div class="mono">© 2026 · AF-WEB/B · fordbonto-fordalkatresz.hu</div>
+  </div>
+</footer>
+
+<div class="hazard"></div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autó-Fordul Kft — stílusvázlatok</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Archivo",Arial,sans-serif;background:#111418;color:#e8eaee;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px}
+  h1{font-family:"Oswald";font-size:34px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .sub{font-family:"IBM Plex Mono";font-size:12px;color:#8d97a5;letter-spacing:.15em;margin-bottom:48px;text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(240px,320px));gap:26px;width:100%;max-width:1040px}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #2e3540;background:#171a20;transition:transform .15s,border-color .15s;overflow:hidden}
+  a.card:hover{transform:translateY(-4px);border-color:#f5a800}
+  .preview{height:130px;position:relative}
+  .pa{background:linear-gradient(var(--g,rgba(0,52,120,.25)) 1px,transparent 1px),linear-gradient(90deg,rgba(0,52,120,.25) 1px,transparent 1px),#f3f5f7;background-size:18px 18px}
+  .pa::after{content:"";position:absolute;inset:0;border-bottom:5px solid #003478}
+  .pb{background:#14161a}
+  .pb::after{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(45deg,#f5a800 0 12px,#14161a 12px 24px)}
+  .pc{background:linear-gradient(180deg,#15181d 0 55%,#f7f6f2 55%)}
+  .card .body{padding:18px 20px}
+  .card h2{font-family:"Oswald";font-size:19px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+  .card h2 span{font-family:"IBM Plex Mono";font-size:12px;color:#f5a800;margin-right:8px}
+  .card p{font-size:13px;color:#a7b0bc}
+  .card .go{font-family:"IBM Plex Mono";font-size:11px;color:#f5a800;letter-spacing:.12em;margin-top:14px;display:block}
+  @media (max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <h1>Autó-Fordul Kft — stílusvázlatok</h1>
+  <div class="sub">HÁROM IRÁNY, UGYANAZ A TARTALOM — KATTINTS A MEGNÉZÉSHEZ</div>
+  <div class="cards">
+    <a class="card" href="a-blueprint.html">
+      <div class="preview pa"></div>
+      <div class="body">
+        <h2><span>A /</span>Blueprint katalógus</h2>
+        <p>Világos „műszaki rajz" hangulat: kék rácsvonalak, alkatrész-tag kártyák, BEVIZSGÁLT pecsétek, Ford-kék.</p>
+        <span class="go">MEGNYITÁS →</span>
+      </div>
+    </a>
+    <a class="card" href="b-muhely.html">
+      <div class="preview pb"></div>
+      <div class="body">
+        <h2><span>B /</span>Sötét műhely</h2>
+        <p>Ipari hangulat: grafit háttér, sárga figyelmeztető csíkok, lemez-panelek, stencil betűk.</p>
+        <span class="go">MEGNYITÁS →</span>
+      </div>
+    </a>
+    <a class="card" href="c-hibrid.html">
+      <div class="preview pc"></div>
+      <div class="body">
+        <h2><span>C /</span>Hibrid</h2>
+        <p>Sötét hero és lábléc, világos törzs — a kettő keveréke, szaggatott választóvonalakkal.</p>
+        <span class="go">MEGNYITÁS →</span>
+      </div>
+    </a>
+  </div>
+</body>
+</html>

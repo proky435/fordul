@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DATABASE_URL: postgres://ford:ford@db:5432/fordbonto
+      ADMIN_PASSWORD: valtoztasd-meg
+      # E-mail értesítés új üzenetnél — ha nincs kitöltve, az értesítés ki van kapcsolva
+      # SMTP_HOST: smtp.gmail.com
+      # SMTP_PORT: 587
+      # SMTP_USER: valaki@gmail.com
+      # SMTP_PASS: alkalmazas-jelszo
+      # SMTP_SECURE: tls
+      # NOTIFY_EMAIL: fordautobonto@gmail.com
+    volumes:
+      - ./app:/var/www/app
+      - uploads:/var/www/app/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ford
+      POSTGRES_PASSWORD: ford
+      POSTGRES_DB: fordbonto
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ford -d fordbonto"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  uploads:

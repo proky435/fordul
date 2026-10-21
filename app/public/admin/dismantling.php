@@ -1,0 +1,114 @@
+<?php
+require_once __DIR__ . '/../../inc/auth.php';
+require_login();
+$pdo = db();
+$hiba = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+    $action = $_POST['action'] ?? '';
+
+    if ($action === 'delete') {
+        $pdo->prepare('DELETE FROM dismantling WHERE id = ?')->execute([(int) $_POST['id']]);
+        header('Location: /admin/dismantling.php');
+        exit;
+    }
+
+    if ($action === 'save') {
+        $id = (int) ($_POST['id'] ?? 0);
+        $tipus = trim((string) ($_POST['tipus'] ?? ''));
+        $evjarat = trim((string) ($_POST['evjarat'] ?? ''));
+        $motor = trim((string) ($_POST['motor'] ?? ''));
+        $megjegyzes = trim((string) ($_POST['megjegyzes'] ?? ''));
+        $aktiv = isset($_POST['aktiv']);
+
+        if ($tipus === '') {
+            $hiba = 'A típus megadása kötelező.';
+        } else {
+            if ($id > 0) {
+                $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, megjegyzes=?, aktiv=? WHERE id=?')
+                    ->execute([$tipus, $evjarat, $motor, $megjegyzes, tf($aktiv), $id]);
+            } else {
+                $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, megjegyzes, aktiv) VALUES (?,?,?,?,?)')
+                    ->execute([$tipus, $evjarat, $motor, $megjegyzes, tf($aktiv)]);
+            }
+            header('Location: /admin/dismantling.php');
+            exit;
+        }
+    }
+}
+
+$edit = null;
+if (isset($_GET['szerkeszt'])) {
+    $st = $pdo->prepare('SELECT * FROM dismantling WHERE id = ?');
+    $st->execute([(int) $_GET['szerkeszt']]);
+    $edit = $st->fetch() ?: null;
+}
+$showForm = $edit || isset($_GET['uj']) || $hiba;
+$sorok = $pdo->query('SELECT * FROM dismantling ORDER BY letrehozva DESC')->fetchAll();
+
+$title = 'Admin — Éppen bontjuk';
+$anav = 'bontas';
+require __DIR__ . '/../../inc/fejlec.php';
+require __DIR__ . '/../../inc/adminnav.php';
+?>
+<div class="adminwrap">
+  <h2>Éppen bontjuk</h2>
+  <?php if ($hiba): ?><div class="err"><?= e($hiba) ?></div><?php endif; ?>
+
+  <?php if ($showForm): ?>
+  <div class="panel">
+    <h3><?= $edit ? 'Szerkesztés #' . (int)$edit['id'] : 'Új bontás alatt álló autó' ?></h3>
+    <form class="aform" method="post">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="id" value="<?= (int)($edit['id'] ?? 0) ?>">
+      <div class="field"><label class="mono">Típus *</label>
+        <input name="tipus" required value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Ford Focus MK2">
+      </div>
+      <div class="field"><label class="mono">Évjárat</label>
+        <input name="evjarat" value="<?= e($edit['evjarat'] ?? '') ?>" placeholder="pl. 2007">
+      </div>
+      <div class="field"><label class="mono">Motor</label>
+        <input name="motor" value="<?= e($edit['motor'] ?? '') ?>" placeholder="pl. 1.6 TDCi">
+      </div>
+      <div class="field"><label class="mono">Megjegyzés</label>
+        <input name="megjegyzes" value="<?= e($edit['megjegyzes'] ?? '') ?>" placeholder="pl. baleset, eleje sérült — hátulja ép">
+      </div>
+      <label class="check"><input type="checkbox" name="aktiv" <?= !$edit || istrue($edit['aktiv']) ? 'checked' : '' ?>> Látható az oldalon</label>
+      <div class="form-row">
+        <button class="btn solid" type="submit">Mentés</button>
+        <a class="btn ghost" href="/admin/dismantling.php">Mégse</a>
+      </div>
+    </form>
+  </div>
+  <?php else: ?>
+  <p style="margin-bottom:18px"><a class="btn solid" href="/admin/dismantling.php?uj=1">+ Új autó a listára</a></p>
+  <?php endif; ?>
+
+  <div class="panel">
+    <table class="atable">
+      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Megjegyzés</th><th>Státusz</th><th></th></tr></thead>
+      <tbody>
+      <?php foreach ($sorok as $s): ?>
+        <tr class="<?= istrue($s['aktiv']) ? '' : 'off' ?>">
+          <td><strong><?= e($s['tipus']) ?></strong></td>
+          <td class="mono"><?= e($s['evjarat']) ?></td>
+          <td class="mono"><?= e($s['motor']) ?></td>
+          <td><?= e($s['megjegyzes']) ?></td>
+          <td class="mono"><?= istrue($s['aktiv']) ? 'AKTÍV' : 'REJTETT' ?></td>
+          <td class="acts">
+            <a href="/admin/dismantling.php?szerkeszt=<?= (int)$s['id'] ?>">Szerk.</a>
+            <form method="post" style="display:inline" data-confirm="Biztosan törlöd: „<?= e($s['tipus']) ?>"?">
+              <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$s['id'] ?>">
+              <button class="btn danger small" type="submit">Törlés</button>
+            </form>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+      <?php if (!$sorok): ?><tr><td colspan="6" class="mono" style="text-align:center;color:var(--mut)">A LISTA ÜRES</td></tr><?php endif; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+<?php require __DIR__ . '/../../inc/lablec.php'; ?>

@@ -1,0 +1,7 @@
+.env
+*.log
+
+# feltöltött fotók (a mappa és a védelem maradjon)
+app/public/uploads/*
+!app/public/uploads/.gitkeep
+!app/public/uploads/.htaccess

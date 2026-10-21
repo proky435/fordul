@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
+
+function db(): PDO
+{
+    static $pdo = null;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+
+    $url = getenv('DATABASE_URL');
+    if ($url) {
+        $p = parse_url($url);
+        $dsn = sprintf(
+            'pgsql:host=%s;port=%s;dbname=%s',
+            $p['host'] ?? 'localhost',
+            $p['port'] ?? 5432,
+            ltrim($p['path'] ?? '/fordbonto', '/')
+        );
+        $pdo = new PDO($dsn, $p['user'] ?? 'postgres', $p['pass'] ?? '', db_opts());
+    } else {
+        $dsn = sprintf(
+            'pgsql:host=%s;port=%s;dbname=%s',
+            getenv('DB_HOST') ?: 'db',
+            getenv('DB_PORT') ?: '5432',
+            getenv('DB_NAME') ?: 'fordbonto'
+        );
+        $pdo = new PDO($dsn, getenv('DB_USER') ?: 'ford', getenv('DB_PASS') ?: 'ford', db_opts());
+    }
+
+    db_bootstrap($pdo);
+    return $pdo;
+}
+
+function db_opts(): array
+{
+    return [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ];
+}
+
+// Első indításkor (vagy új tábláknál) lefuttatja a schema.sql-t,
+// és ha nincs admin fiók, létrehozza az ADMIN_PASSWORD env-ből.
+function db_bootstrap(PDO $pdo): void
+{
+    try {
+        $pdo->query('SELECT 1 FROM messages LIMIT 1');
+        $pdo->query('SELECT 1 FROM admin_users LIMIT 1');
+    } catch (Throwable $e) {
+        $sql = file_get_contents(ROOT . DIRECTORY_SEPARATOR . 'db' . DIRECTORY_SEPARATOR . 'schema.sql');
+        if ($sql !== false) {
+            $pdo->exec($sql);
+        }
+    }
+
+    // Későbbi oszlop-bővítések (meglévő adatbázisokra is lefut)
+    foreach ([
+        "ALTER TABLE posts ADD COLUMN fooldalon BOOLEAN NOT NULL DEFAULT FALSE" => 'SELECT fooldalon FROM posts LIMIT 1',
+        "ALTER TABLE parts ADD COLUMN fotok TEXT NOT NULL DEFAULT ''" => 'SELECT fotok FROM parts LIMIT 1',
+    ] as $alter => $check) {
+        try {
+            $pdo->query($check);
+        } catch (Throwable $e) {
+            $pdo->exec($alter);
+        }
+    }
+
+    try {
+        $cnt = (int) $pdo->query('SELECT COUNT(*) FROM admin_users')->fetchColumn();
+    } catch (Throwable $e) {
+        $cnt = 0;
+    }
+    if ($cnt === 0) {
+        $pass = getenv('ADMIN_PASSWORD') ?: 'fordbonto-admin';
+        $pdo->prepare('INSERT INTO admin_users (felhasznalo, jelszo_hash) VALUES (?, ?) ON CONFLICT (felhasznalo) DO NOTHING')
+            ->execute(['admin', password_hash($pass, PASSWORD_DEFAULT)]);
+    }
+}
+
+// pgsql booleanek 't'/'f' sztringként jönnek — 'f' is truthy lenne PHP-ben
+function istrue($v): bool
+{
+    return $v === true || $v === 't' || $v === '1' || $v === 1;
+}
+
+// Visszafelé: PHP false ''-ként menne a pgsql-nek, ami érvénytelen boolean
+function tf(bool $v): string
+{
+    return $v ? 't' : 'f';
+}

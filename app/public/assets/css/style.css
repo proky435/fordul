@@ -1,0 +1,482 @@
+/* ============================================================
+   Autó-Fordul Kft — kettős téma: "vilagos" (blueprint) / "sotet" (műhely)
+   ============================================================ */
+
+:root[data-theme="vilagos"]{
+  --bg:#f3f5f7; --ink:#182029; --mut:#5a6b80;
+  --accent:#003478; --accent-soft:#2a5aa8; --stamp:#c23b22;
+  --panel:#fff; --line:#c9d3de;
+  --topbar-bg:#003478; --topbar-ink:#dfe9f7;
+  --notice-bg:#fff; --notice-line:#c23b22; --notice-tag-ink:#c23b22; --notice-tag-bg:transparent; --notice-link:#c23b22;
+  --header-bg:#fff; --header-line:#003478;
+  --nav-ink:#182029; --nav-sel:#003478; --nav-sel-bg:#eaf0f8;
+  --hero-kick:#2a5aa8; --h1:#003478; --turn:#c23b22;
+  --btn-solid-bg:#003478; --btn-solid-ink:#fff;
+  --btn-ghost-ink:#003478; --btn-ghost-line:#003478; --btn-ghost-bg:#fff;
+  --fig-bg:#fff; --fig-line:#c9d3de;
+  --stamp-ink:#c23b22;
+  --sec-line:#003478; --sec-h2:#003478; --sec-no:#2a5aa8;
+  --card-bg:#fff; --card-h3:#003478; --card-p:#45525f;
+  --chip-bg:#f3f5f7; --chip-line:#c9d3de; --chip-ink:#4a5a6d;
+  --req-bg:#fff; --req-line:#c9d3de;
+  --input-bg:#f3f5f7; --input-line:#c9d3de; --input-ink:#182029;
+  --reg-bg:#003478; --reg-ink:#eaf1fb; --reg-h2:#fff; --reg-strong:#ffc9b8;
+  --reg-li-line:#2a5aa8; --reg-no:#9db8dd; --reg-how:#c4d4ea; --reg-edge:#c23b22;
+  --panel-h3:#003478; --panel-p:#45525f;
+  --cell-line:#003478; --cell-val:#182029;
+  --ph-line:#aab8c8; --ph-ink:#8a99ab;
+  --footer-bg:#003478; --footer-ink:#c4d4ea; --footer-strong:#fff; --footer-edge:none;
+  --table-head:#5a6b80; --price:#c23b22;
+  --tt-bg:#fff; --tt-ink:#003478; --tt-line:#003478;
+  --danger:#c23b22;
+  --ok:#1e7b3c;
+}
+
+:root[data-theme="sotet"]{
+  --bg:#14161a; --ink:#e8eaee; --mut:#8d97a5;
+  --accent:#f5a800; --accent-soft:#ffc94d; --stamp:#f5a800;
+  --panel:#1c1f26; --line:#343a45;
+  --topbar-bg:#0e1013; --topbar-ink:#8d97a5;
+  --notice-bg:transparent; --notice-line:#f5a800; --notice-tag-ink:#14161a; --notice-tag-bg:#f5a800; --notice-link:#fff;
+  --header-bg:#101216; --header-line:#343a45;
+  --nav-ink:#a7b0bc; --nav-sel:#f5a800; --nav-sel-bg:transparent;
+  --hero-kick:#f5a800; --h1:#fff; --turn:#f5a800;
+  --btn-solid-bg:#f5a800; --btn-solid-ink:#14161a;
+  --btn-ghost-ink:#fff; --btn-ghost-line:#343a45; --btn-ghost-bg:transparent;
+  --fig-bg:#1c1f26; --fig-line:#343a45;
+  --stamp-ink:#f5a800;
+  --sec-line:#343a45; --sec-h2:#fff; --sec-no:#f5a800;
+  --card-bg:linear-gradient(160deg,#22262f,#1c1f26); --card-h3:#fff; --card-p:#a7b0bc;
+  --chip-bg:#101216; --chip-line:#343a45; --chip-ink:#8d97a5;
+  --req-bg:#1c1f26; --req-line:#343a45;
+  --input-bg:#101216; --input-line:#343a45; --input-ink:#e8eaee;
+  --reg-bg:#101216; --reg-ink:#b8c0cb; --reg-h2:#fff; --reg-strong:#f5a800;
+  --reg-li-line:#343a45; --reg-no:#f5a800; --reg-how:#8d97a5; --reg-edge:#343a45;
+  --panel-h3:#fff; --panel-p:#a7b0bc;
+  --cell-line:#f5a800; --cell-val:#fff;
+  --ph-line:#343a45; --ph-ink:#8d97a5;
+  --footer-bg:#0c0e11; --footer-ink:#8d97a5; --footer-strong:#fff; --footer-edge:#f5a800;
+  --table-head:#8d97a5; --price:#f5a800;
+  --tt-bg:#1c1f26; --tt-ink:#f5a800; --tt-line:#343a45;
+  --danger:#ff6b52;
+  --ok:#4cc97b;
+}
+
+/* ============ ALAP ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",Arial,sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.5;transition:background-color .25s,color .25s;
+  overflow-x:hidden;
+}
+/* a hero „Fordul!" nyilas svg-je a címsoron kívülre lóg — vágjuk a hero szélén */
+.hero{overflow:hidden}
+.hero figure{margin:0}
+figcaption{margin:0}
+:root[data-theme="vilagos"] body{
+  background-image:
+    linear-gradient(rgba(0,52,120,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,52,120,.10) 1px,transparent 1px),
+    linear-gradient(rgba(0,52,120,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,52,120,.18) 1px,transparent 1px);
+  background-size:28px 28px,28px 28px,140px 140px,140px 140px;
+}
+:root[data-theme="sotet"] body{
+  background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.mono{font-family:"IBM Plex Mono",Consolas,monospace}
+.osw{font-family:"Oswald","Arial Narrow",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+
+.hazard{height:8px;background:repeating-linear-gradient(45deg,#f5a800 0 14px,#101216 14px 28px)}
+:root[data-theme="vilagos"] .hazard{display:none}
+
+/* ============ TOPBAR + FIGYELMEZTETÉS ============ */
+.topbar{background:var(--topbar-bg);color:var(--topbar-ink);font-size:12px;letter-spacing:.04em}
+.tb-in{display:flex;justify-content:space-between;gap:16px;padding:7px 24px;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:600}
+:root[data-theme="sotet"] .topbar b{color:var(--accent)}
+:root[data-theme="sotet"] .topbar{border-bottom:1px solid var(--line)}
+
+:root[data-theme="vilagos"] .notice{background:var(--notice-bg);border-top:3px solid var(--notice-line);border-bottom:1px dashed var(--notice-line)}
+:root[data-theme="sotet"] .notice{background:repeating-linear-gradient(45deg,#241c05 0 18px,#191407 18px 36px);border-bottom:1px solid var(--notice-line)}
+.notice-in{display:flex;gap:14px;align-items:center;padding:10px 24px;font-size:13.5px}
+.ntag{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  padding:2px 8px;white-space:nowrap;border:1.5px solid var(--notice-tag-ink);color:var(--notice-tag-ink);
+}
+:root[data-theme="sotet"] .ntag{background:var(--notice-tag-bg);border-color:var(--notice-tag-bg)}
+:root[data-theme="vilagos"] .ntag{transform:rotate(-2deg)}
+.notice a{color:var(--notice-link);font-weight:600}
+
+/* ============ FEJLÉC / NAV ============ */
+header.site{
+  background:var(--header-bg);border-bottom:2px solid var(--header-line);
+  position:sticky;top:0;z-index:60;
+  box-shadow:0 4px 18px rgba(0,0,0,.10);
+}
+:root[data-theme="sotet"] header.site{border-bottom-width:1px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px}
+.brand{text-decoration:none}
+.brand .name{font-family:"Oswald";font-size:26px;font-weight:700;letter-spacing:.03em;color:var(--h1);text-transform:uppercase;line-height:1}
+.brand .name em{font-style:normal;color:var(--accent)}
+:root[data-theme="vilagos"] .brand .name em{color:var(--accent)}
+.brand .sub{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+
+nav.main ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+nav.main a{
+  display:block;text-decoration:none;color:var(--nav-ink);
+  font-family:"Oswald";font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+  padding:8px 14px;border:1px solid transparent;border-bottom-width:3px;
+}
+nav.main a:hover{color:var(--nav-sel)}
+nav.main a.sel{color:var(--nav-sel);background:var(--nav-sel-bg);border-color:var(--nav-sel)}
+:root[data-theme="sotet"] nav.main a{border-color:transparent;border-bottom-color:transparent}
+:root[data-theme="sotet"] nav.main a.sel{border-bottom-color:var(--nav-sel)}
+
+.h-tools{display:flex;gap:10px;align-items:center}
+.tt{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--tt-bg);border:1.5px solid var(--tt-line);color:var(--tt-ink);
+  padding:7px 12px;font-size:12px;
+}
+.tt-lbl{letter-spacing:.12em;font-weight:600}
+.tt-ic::before{font-size:15px;line-height:1}
+:root[data-theme="vilagos"] .tt-ic::before{content:"☾"}
+:root[data-theme="sotet"] .tt-ic::before{content:"☀"}
+.hamb{
+  display:none;cursor:pointer;background:var(--tt-bg);border:1.5px solid var(--tt-line);
+  color:var(--tt-ink);font-size:18px;padding:4px 12px;line-height:1.4;
+}
+
+/* ============ HERO ============ */
+.hero{border-bottom:1px solid var(--line)}
+:root[data-theme="vilagos"] .hero{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.25))}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding:56px 24px 48px;align-items:center}
+.hero .kicker{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.22em;color:var(--hero-kick);text-transform:uppercase}
+.hero h1{
+  font-family:"Oswald";font-weight:700;text-transform:uppercase;
+  font-size:clamp(38px,5.4vw,66px);line-height:1.02;color:var(--h1);margin:14px 0 18px;
+}
+:root[data-theme="sotet"] .hero h1{text-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.hero h1 .turn{display:inline-block;position:relative;color:var(--turn)}
+.hero h1 .turn svg{position:absolute;top:-26px;right:-34px;width:44px;height:44px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero p.lead{font-size:17px;max-width:46ch;color:var(--mut)}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{
+  display:inline-block;font-family:"Oswald";text-transform:uppercase;letter-spacing:.08em;
+  font-size:14px;font-weight:600;padding:12px 22px;text-decoration:none;cursor:pointer;
+  border:2px solid transparent;background:none;
+}
+.btn.solid{background:var(--btn-solid-bg);color:var(--btn-solid-ink);border-color:var(--btn-solid-bg)}
+.btn.ghost{color:var(--btn-ghost-ink);border-color:var(--btn-ghost-line);background:var(--btn-ghost-bg)}
+.btn.ghost:hover{border-color:var(--btn-solid-bg);color:var(--btn-solid-bg)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.small{padding:6px 12px;font-size:12px}
+
+.hero figure{background:var(--fig-bg);border:1px solid var(--fig-line);padding:14px;position:relative}
+.hero figure::before,.hero figure::after{content:"+";position:absolute;color:var(--accent-soft);font-family:"IBM Plex Mono";font-size:16px}
+.hero figure::before{top:2px;left:6px}
+.hero figure::after{bottom:2px;right:6px}
+.hero figcaption{font-family:"IBM Plex Mono";font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px;letter-spacing:.1em}
+.hero svg .m{stroke:var(--accent);stroke-width:2;fill:none}
+.hero svg .d{stroke:var(--mut);stroke-width:1;fill:none}
+.hero svg .dd{stroke:var(--mut);stroke-width:1;fill:none;stroke-dasharray:6 6}
+.hero svg text{fill:var(--mut);font-family:"IBM Plex Mono";font-size:11px;stroke:none}
+.hero svg text.ac{fill:var(--accent);font-size:12px}
+.hero svg circle.spin{stroke:var(--turn);stroke-width:2;fill:none;stroke-dasharray:5 6}
+.hero svg polygon{fill:var(--turn);stroke:none}
+
+/* ============ PECSÉTEK ============ */
+.stamps{padding:36px 24px 8px;display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.stamp{
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--stamp-ink);border:3px double var(--stamp-ink);border-radius:6px;
+  padding:8px 18px;transform:rotate(-3deg);opacity:.9;background:var(--panel);
+  font-family:"IBM Plex Mono";font-size:13px;
+}
+.stamp:nth-child(2){transform:rotate(2deg)}
+.stamp:nth-child(3){transform:rotate(-1.5deg)}
+:root[data-theme="sotet"] .stamp{font-family:"Oswald";font-size:15px;letter-spacing:.18em;border-width:2px;border-radius:0}
+
+/* ============ SZEKCIÓK ============ */
+section{padding:52px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--sec-line);padding-bottom:10px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono";font-size:13px;color:var(--sec-no);letter-spacing:.2em}
+.sec-head h2{font-family:"Oswald";font-size:30px;font-weight:600;text-transform:uppercase;color:var(--sec-h2);letter-spacing:.03em}
+.sec-head .hint{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);margin-left:auto;letter-spacing:.1em}
+.sec-head .act{margin-left:auto;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.1em;text-decoration:none;color:var(--accent);border:1px solid var(--accent);padding:4px 10px}
+.sec-head .act:hover{background:var(--accent);color:#fff}
+.sec-head .act + .hint{margin-left:14px}
+
+/* ============ ALKATRÉSZ TAG KÁRTYÁK ============ */
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tags.two{grid-template-columns:repeat(2,1fr)}
+.tag-card{
+  background:var(--card-bg);border:1.5px dashed var(--accent);
+  position:relative;padding:22px;display:flex;flex-direction:column;gap:12px;
+}
+.tag-card .code{font-family:"IBM Plex Mono";font-size:11px;color:var(--accent-soft);letter-spacing:.12em;text-align:center}
+.tag-card h3{font-family:"Oswald";font-size:22px;font-weight:600;text-transform:uppercase;color:var(--card-h3);text-align:center}
+.tag-card p{font-size:14px;color:var(--card-p);text-align:center}
+.tag-card .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:auto}
+.chip{font-family:"IBM Plex Mono";font-size:10.5px;border:1px solid var(--chip-line);background:var(--chip-bg);padding:3px 9px;color:var(--chip-ink);letter-spacing:.06em}
+a.chip{text-decoration:none;transition:border-color .15s,color .15s}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.tag-card .bar{height:14px;margin:6px -22px -22px}
+
+/* világos: felső lyuk + kék vonalkód-sáv */
+:root[data-theme="vilagos"] .tag-card::before{
+  content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;border:1.5px solid var(--accent);background:var(--bg);
+}
+:root[data-theme="vilagos"] .tag-card .code{margin-top:8px}
+:root[data-theme="vilagos"] .tag-card .bar{background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 8px);opacity:.35}
+/* sötét: felső hazard-sáv, nincs lyuk */
+:root[data-theme="sotet"] .tag-card{border-style:solid;border-color:var(--line)}
+:root[data-theme="sotet"] .tag-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 22px,transparent 22px 30px);
+}
+:root[data-theme="sotet"] .tag-card .code{margin-top:6px}
+:root[data-theme="sotet"] .tag-card .bar{background:repeating-linear-gradient(45deg,var(--accent) 0 12px,transparent 12px 24px);opacity:.35}
+
+/* ============ ŰRLAPOK ============ */
+.request{background:var(--req-bg);border:1px solid var(--req-line);padding:30px;position:relative}
+:root[data-theme="sotet"] .request{border-left:6px solid var(--accent)}
+.request .demo{
+  position:absolute;top:-11px;right:18px;background:var(--bg);
+  font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.14em;color:var(--mut);
+  border:1px dashed var(--line);padding:2px 8px;
+}
+.request form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end}
+.field label{display:block;font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--input-line);background:var(--input-bg);
+  font-family:"IBM Plex Mono";font-size:13px;color:var(--input-ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:90px;font-family:"Archivo",sans-serif}
+.request .note{grid-column:1/-1;font-size:12px;color:var(--mut);font-family:"IBM Plex Mono"}
+.form-ok{
+  display:none;grid-column:1/-1;font-family:"IBM Plex Mono";font-size:12.5px;
+  color:var(--ok);border:1px dashed var(--ok);padding:10px 14px;
+}
+.form-ok.show{display:block}
+
+/* ============ REGISZTRÁCIÓ STRIP ============ */
+.reg{background:var(--reg-bg);color:var(--reg-ink);border-top:4px solid var(--reg-edge);border-bottom:4px solid var(--reg-edge)}
+:root[data-theme="sotet"] .reg{border-width:1px}
+.reg .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;padding:44px 24px;align-items:center}
+.reg h2{font-family:"Oswald";font-size:28px;text-transform:uppercase;font-weight:600;line-height:1.15;color:var(--reg-h2)}
+.reg h2 span{color:var(--reg-strong)}
+.reg ol{list-style:none;counter-reset:r;display:grid;gap:10px}
+.reg li{counter-increment:r;font-size:14px;display:flex;gap:12px;align-items:baseline;border-left:3px solid var(--reg-li-line);padding-left:12px}
+.reg li::before{content:"0" counter(r);font-family:"IBM Plex Mono";font-size:11px;color:var(--reg-no);letter-spacing:.1em}
+.reg .how{font-family:"IBM Plex Mono";font-size:12px;margin-top:16px;color:var(--reg-how)}
+.reg .how b{color:var(--reg-h2)}
+
+/* ============ PANELEK / RÓLUNK / KAPCSOLAT ============ */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.two>*,.photos>*,.contact-grid>.cell,.request form>*{min-width:0}
+.cell .val,.photo-ph,.post p{overflow-wrap:break-word}
+.panel{background:var(--panel);border:1px solid var(--line);padding:26px}
+.two .panel{display:flex;flex-direction:column}
+.two .panel .map-ph{flex:1;min-height:280px;margin-top:auto}
+.two .panel .photos{margin-top:16px}
+.two .panel > .map-ph iframe{height:100%}
+.panel h3{font-family:"Oswald";font-size:20px;text-transform:uppercase;color:var(--panel-h3);margin-bottom:12px}
+.panel p{font-size:14px;color:var(--panel-p);margin-bottom:10px}
+.photo-ph,.map-ph{
+  border:1.5px dashed var(--ph-line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono";font-size:11px;color:var(--ph-ink);letter-spacing:.12em;margin-top:16px;
+}
+.photo-ph{height:190px;background:repeating-linear-gradient(45deg,var(--bg) 0 12px,var(--panel) 12px 24px)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.photos img{aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line);display:block}
+.photos .photo-ph{height:auto;aspect-ratio:4/3;margin-top:0;font-size:9.5px;text-align:center;padding:0 8px}
+.map-ph{min-height:220px;padding:0;overflow:hidden}
+.map-ph iframe{width:100%;height:100%;min-height:260px;border:0;display:block;filter:grayscale(.4) contrast(1.05)}
+:root[data-theme="sotet"] .map-ph iframe{filter:grayscale(.9) invert(.9) contrast(.9)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.contact-grid .cell{border-top:2px solid var(--cell-line);padding-top:8px}
+.cell .lbl{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cell .val{font-size:14px;font-weight:600;margin-top:3px;color:var(--cell-val)}
+.cell .val a{color:inherit;text-decoration:none}
+.cell .val a:hover{text-decoration:underline}
+
+/* ============ „ÉPPEN BONTJUK" TÁBLA + POSZTOK ============ */
+.dtable{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th{
+  text-align:left;font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--table-head);padding:8px 10px;border-bottom:2px solid var(--sec-line);
+}
+.dtable td{padding:10px;border-bottom:1px dashed var(--line);vertical-align:top}
+.dtable .tt{font-weight:600}
+.dtable .mm{font-family:"IBM Plex Mono";font-size:12px;color:var(--mut)}
+.empty{
+  border:1.5px dashed var(--ph-line);padding:26px;text-align:center;
+  font-family:"IBM Plex Mono";font-size:12px;color:var(--mut);letter-spacing:.08em;
+}
+.post{display:grid;gap:8px;padding:20px;border:1px solid var(--line);background:var(--panel);border-left:5px solid var(--accent)}
+.post h3{font-family:"Oswald";font-size:19px;text-transform:uppercase;color:var(--panel-h3)}
+.post .date{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut);letter-spacing:.1em}
+.post p{font-size:14px;color:var(--panel-p)}
+.posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ============ ALKATRÉSZ KÁRTYÁK (listázás) ============ */
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:16px;display:flex;flex-direction:column;gap:8px}
+.pcard .thumb{height:120px;border:1px dashed var(--ph-line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"IBM Plex Mono";font-size:10px;color:var(--ph-ink);letter-spacing:.1em}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover}
+.pcard h4{font-family:"Oswald";font-size:17px;text-transform:uppercase;color:var(--panel-h3);line-height:1.2}
+.pcard .meta{font-family:"IBM Plex Mono";font-size:11px;color:var(--mut)}
+.pcard .price{font-family:"IBM Plex Mono";font-size:15px;font-weight:600;color:var(--price);margin-top:auto}
+
+/* ============ ALKATRÉSZ-SZŰRŐ ============ */
+.pfilter{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.pfilter input{
+  flex:1;min-width:240px;padding:10px 12px;border:1px solid var(--input-line);
+  background:var(--input-bg);font-size:13px;color:var(--input-ink);
+}
+.pfilter input:focus{outline:none;border-color:var(--accent)}
+.pf-chips{display:flex;gap:8px}
+.pf-chips .chip{cursor:pointer;font-family:"IBM Plex Mono",monospace;padding:5px 12px}
+.pf-chips .chip.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="sotet"] .pf-chips .chip.sel{color:#14161a}
+
+/* ============ LÁBLÉC ============ */
+footer.site{background:var(--footer-bg);color:var(--footer-ink);margin-top:40px;border-top:4px solid var(--footer-edge)}
+:root[data-theme="vilagos"] footer.site{border-top:none}
+.foot-in{padding:26px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+footer.site strong{color:var(--footer-strong)}
+footer.site .mono{font-size:11px;letter-spacing:.1em}
+
+/* ============ MODAL ============ */
+.amodal{
+  position:fixed;inset:0;z-index:200;padding:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,12,16,.62);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;
+}
+.amodal.open{opacity:1;visibility:visible}
+.amodal-box{
+  background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--danger);
+  padding:28px;max-width:420px;width:100%;
+  transform:translateY(10px);transition:transform .2s;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.amodal.open .amodal-box{transform:none}
+.amodal-tag{font-size:10.5px;letter-spacing:.16em;color:var(--danger);margin-bottom:12px}
+.amodal-text{font-size:15px;color:var(--ink);margin-bottom:22px}
+.amodal-btns{display:flex;gap:10px}
+
+/* ============ VISSZA AZ ELEJÉRE ============ */
+.toTop{
+  position:fixed;right:18px;bottom:18px;z-index:80;
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--tt-bg);border:1.5px solid var(--tt-line);color:var(--tt-ink);
+  padding:9px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.toTop.show{opacity:1;visibility:visible;transform:none}
+.toTop:hover{border-color:var(--accent);color:var(--accent)}
+.toTop::before{content:"▲";font-size:12px}
+
+/* ============ ADMIN ============ */
+.adminbar{background:var(--footer-bg);border-bottom:1px solid var(--line)}
+.adminbar-in{display:flex;gap:4px;align-items:center;padding:8px 24px;flex-wrap:wrap;font-size:12px}
+.adminbar .ab-title{color:var(--footer-strong);font-weight:600;letter-spacing:.2em;margin-right:14px}
+.adminbar a{color:var(--footer-ink);text-decoration:none;padding:5px 10px;border:1px solid transparent}
+.adminbar a:hover{color:var(--footer-strong)}
+.adminbar a.sel{color:var(--accent);border-color:var(--accent)}
+.adminbar .abadge{display:inline-block;background:var(--danger);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;margin-left:6px}
+.atable tr.unread td{font-weight:600}
+.atable tr.unread td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.dash{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.adminwrap{max-width:1080px;margin:0 auto;padding:36px 24px}
+.adminwrap h2{font-family:"Oswald";font-size:24px;text-transform:uppercase;color:var(--h1);margin-bottom:18px}
+.adminwrap .panel{margin-bottom:24px}
+.atable{width:100%;border-collapse:collapse;font-size:13.5px}
+.atable th{
+  text-align:left;font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--table-head);padding:8px 10px;border-bottom:2px solid var(--sec-line);
+}
+.atable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.atable .thumb-s{width:56px;height:38px;object-fit:cover;border:1px solid var(--line)}
+.atable .acts{white-space:nowrap;text-align:right}
+.atable .acts a{margin-left:10px}
+.atable .off{opacity:.45}
+.aform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aform .wide{grid-column:1/-1}
+.aform .check{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono";font-size:12px;color:var(--mut)}
+.aform .check input{width:auto}
+.aform .form-row{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.err{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--danger);border:1px dashed var(--danger);padding:10px 14px;margin-bottom:16px}
+.okmsg{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--ok);border:1px dashed var(--ok);padding:10px 14px;margin-bottom:16px}
+.login-wrap{max-width:380px;margin:70px auto;padding:0 24px}
+.login-wrap .panel{padding:30px}
+.login-wrap h1{font-family:"Oswald";font-size:22px;text-transform:uppercase;color:var(--h1);margin-bottom:18px}
+.login-wrap form{display:grid;gap:14px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dash .tag-card{text-decoration:none}
+.dash .tag-card h3{margin-top:10px}
+.imgprev{max-width:120px;border:1px solid var(--line);margin-top:6px}
+
+/* ============ RESZPONZÍV ============ */
+@media (max-width:960px){
+  .hero-in,.two,.reg .wrap{grid-template-columns:minmax(0,1fr)}
+  .tags,.tags.two,.plist,.posts-grid,.dash{grid-template-columns:1fr}
+  .request form{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .hamb{display:block}
+  nav.main{display:none;width:100%}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:10px 0}
+  .header-in{flex-wrap:wrap}
+  .request form{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,1fr)}
+  .aform{grid-template-columns:1fr}
+  .tb-in{justify-content:center;text-align:center}
+}
+
+/* ============ LIGHTBOX ============ */
+.thumb[data-fotos]{cursor:zoom-in}
+.thumb{position:relative}
+.thumb-n{position:absolute;right:8px;bottom:8px;background:var(--bg);border:1px solid var(--line);color:var(--accent);font-size:10px;padding:2px 7px}
+.lb{position:fixed;inset:0;background:rgba(8,10,14,.88);z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px}
+.lb-box{position:relative;max-width:min(92vw,1100px);max-height:88vh}
+.lb-box img{max-width:100%;max-height:80vh;display:block;border:1px solid var(--line);background:#000}
+.lb-x{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border:1px solid var(--line);background:var(--bg);color:var(--h1);font-size:20px;cursor:pointer;line-height:1}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:60px;border:1px solid var(--line);background:var(--bg);color:var(--h1);font-size:28px;cursor:pointer;line-height:1}
+.lb-prev{left:-14px}
+.lb-next{right:-14px}
+.lb-n{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:11px;letter-spacing:2px}
+body.lb-open{overflow:hidden}
+
+/* ============ STAT (admin főoldal) ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat{border:1px solid var(--line);padding:14px 16px;background:var(--panel)}
+.stat .v{font-family:"Oswald";font-size:28px;color:var(--h1)}
+.stat .k{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
+@media (max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ SÜTI-SÁV ============ */
+.cookie{position:fixed;left:16px;bottom:16px;z-index:900;max-width:380px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.cookie p{font-size:13px;margin:0 0 10px;color:var(--ink)}
+.cookie .mono{font-size:10.5px;letter-spacing:1px;color:var(--mut)}
+.cookie .row{display:flex;gap:10px}
+
+/* a .pcard{display:flex} felülírná a [hidden] attribútumot — explicit szabály kell */
+.pcard[hidden]{display:none}
