@@ -23,6 +23,14 @@ require __DIR__ . '/../inc/fejlec.php';
           <div class="cell"><div class="lbl mono">Garancia</div><div class="val">Bevizsgálva, jelölve, 1–3 hónap</div></div>
           <div class="cell"><div class="lbl mono">Árgarancia</div><div class="val">Érdeklődéstől 30 napig érvényes ár</div></div>
         </div>
+        <h3 style="margin-top:26px">Ezekben bízhat meg.</h3>
+        <ol style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px">
+          <li>Alvázszám alapján pontosan azonosítjuk, mi illik a Fordodra</li>
+          <li>Az alkatrészt kérésre helyben, saját szervizünkben is beszereljük</li>
+          <li>Utánvételes kiszállítás az ország bárhova</li>
+          <li>Ami nincs raktáron, azt igyekszünk beszerezni EU-s partnereinktől</li>
+          <li>Regisztrált ügyfélként kedvezmények és extra garancia járnak</li>
+        </ol>
       </div>
       <div class="panel">
         <h3>Szerviz, ahol értenek hozzá.</h3>

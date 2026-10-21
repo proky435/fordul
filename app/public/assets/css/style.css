@@ -338,7 +338,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 .pcard .thumb img{width:100%;height:100%;object-fit:cover}
 .kapcs{display:flex;flex-direction:column}
 .kapcs .request{flex:1;display:flex}
-.kapcs .request form{display:flex!important;flex-direction:column;flex:1;gap:14px;width:100%}
+.kapcs .request form{display:flex!important;flex-direction:column;flex:1;gap:14px;width:100%;align-items:stretch}
 .kapcs textarea{flex:1;min-height:140px}
 .picon{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut)}
 .picon-svg svg{width:64px;height:64px;opacity:.5}
