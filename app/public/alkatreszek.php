@@ -17,6 +17,10 @@ foreach ($parts as $p) {
     $byKat[$p['kategoria']][] = $p;
 }
 $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva DESC")->fetchAll();
+
+// Donorautó-gomb előtöltése (tipus + üzenet a „Nem találod?" űrlapba)
+$preTipus = trim((string)($_GET['tipus'] ?? ''));
+$preUzenet = trim((string)($_GET['uzenet'] ?? ''));
 ?>
 <section>
   <div class="wrap">
@@ -52,7 +56,7 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
       <?php
         $kepek = array_values(array_filter(array_merge([$p['foto']], array_map('trim', explode(',', (string)($p['fotok'] ?? ''))))));
       ?>
-      <article class="pcard" data-k="<?= e(mb_strtolower($p['megnevezes'] . ' ' . $p['tipus'])) ?>" data-j="<?= e($p['jarmu']) ?>"<?= $i >= 9 ? ' data-xtra="1" hidden' : '' ?>>
+      <article class="pcard<?= ($p['statusz'] ?? 'raktaron') === 'eladva' ? ' eladva' : '' ?>" data-k="<?= e(mb_strtolower($p['megnevezes'] . ' ' . $p['tipus'] . ' ' . ($p['cikkszam'] ?? '') . ' ' . ($p['motorkod'] ?? ''))) ?>" data-j="<?= e($p['jarmu']) ?>"<?= $i >= 9 ? ' data-xtra="1" hidden' : '' ?>>
         <div class="thumb"<?php if ($kepek): ?> data-fotos="<?= e(implode('|', array_map(fn($f) => UPLOAD_URL . '/' . $f, $kepek))) ?>" title="Nagyítás"<?php endif; ?>>
           <?php if ($kepek): ?>
             <img src="<?= e(UPLOAD_URL . '/' . $kepek[0]) ?>" alt="<?= e($p['megnevezes']) ?>" loading="lazy">
@@ -60,10 +64,14 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
           <?php else: ?>
             [ FOTÓ ]
           <?php endif; ?>
+          <?php if (($p['statusz'] ?? 'raktaron') === 'eladva'): ?><span class="sold mono">ELADVA</span><?php endif; ?>
         </div>
         <h4><?= e($p['megnevezes']) ?></h4>
         <div class="meta mono"><?= e($p['tipus']) ?><?= $p['jarmu'] === 'haszon' ? ' · HASZONGÉPJÁRMŰ' : ' · SZEMÉLYAUTÓ' ?></div>
-        <div class="price mono"><?= $p['ar'] !== null ? number_format((int)$p['ar'], 0, ',', ' ') . ' Ft' : 'Ár: egyeztetés szerint' ?></div>
+        <?php if (($p['cikkszam'] ?? '') !== '' || ($p['motorkod'] ?? '') !== ''): ?>
+        <div class="meta mono" style="color:var(--mut)"><?php if ($p['cikkszam']): ?>CIKKSZÁM: <?= e($p['cikkszam']) ?><?php endif; ?><?php if ($p['cikkszam'] && $p['motorkod']): ?> · <?php endif; ?><?php if ($p['motorkod']): ?>MOTOR: <?= e($p['motorkod']) ?><?php endif; ?></div>
+        <?php endif; ?>
+        <div class="price mono"><?= ($p['statusz'] ?? 'raktaron') === 'eladva' ? 'Eladva' : ($p['ar'] !== null ? number_format((int)$p['ar'], 0, ',', ' ') . ' Ft' : 'Ár: egyeztetés szerint') ?></div>
       </article>
       <?php endforeach; ?>
     </div>
@@ -86,14 +94,23 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
     </div>
     <?php if ($dism): ?>
     <table class="dtable" style="color:var(--reg-ink)">
-      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Megjegyzés</th></tr></thead>
+      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th></th></tr></thead>
       <tbody>
         <?php foreach ($dism as $d): ?>
+        <?php
+          $donorLeiras = $d['tipus'] . ($d['evjarat'] ? ' (' . $d['evjarat'] . ')' : '')
+            . ($d['motor'] ? ' · ' . $d['motor'] : '') . (($d['szin'] ?? '') ? ' · ' . $d['szin'] : '');
+          $donorLink = '/alkatreszek.php?tipus=' . rawurlencode($d['tipus'])
+            . '&uzenet=' . rawurlencode('Érdeklődöm a bontás alatt álló autóról: ' . $donorLeiras . ($d['megjegyzes'] ? ' — ' . $d['megjegyzes'] : '') . '. Elérhető-e még belőle alkatrész?')
+            . '#igenylo';
+        ?>
         <tr>
           <td class="tt"><?= e($d['tipus']) ?></td>
           <td class="mm"><?= e($d['evjarat']) ?></td>
           <td class="mm"><?= e($d['motor']) ?></td>
+          <td><?= e($d['szin'] ?? '') ?></td>
           <td><?= e($d['megjegyzes']) ?></td>
+          <td style="white-space:nowrap"><a class="btn ghost small" href="<?= e($donorLink) ?>">Kérdezz erről →</a></td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -104,7 +121,7 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
   </div>
 </section>
 
-<section>
+<section id="igenylo">
   <div class="wrap">
     <div class="sec-head">
       <span class="no mono">03 /</span>
@@ -117,9 +134,9 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
         <input type="hidden" name="forma" value="alkatresz">
         <input type="hidden" name="vissza" value="/alkatreszek.php">
         <div class="field" style="display:none"><input name="ceg" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label class="mono" for="a-tipus">Ford típusa</label><input id="a-tipus" name="tipus" placeholder="pl. Mondeo MK4"></div>
+        <div class="field"><label class="mono" for="a-tipus">Ford típusa</label><input id="a-tipus" name="tipus" value="<?= e($preTipus) ?>" placeholder="pl. Mondeo MK4"></div>
         <div class="field"><label class="mono" for="a-vin">Alvázszám (VIN)</label><input id="a-vin" name="vin" placeholder="WF0XXXXXXXXXXXXXX"></div>
-        <div class="field"><label class="mono" for="a-part">Keresett alkatrész *</label><input id="a-part" name="uzenet" required placeholder="pl. váltó"></div>
+        <div class="field"><label class="mono" for="a-part">Keresett alkatrész *</label><input id="a-part" name="uzenet" required value="<?= e($preUzenet) ?>" placeholder="pl. váltó"></div>
         <div class="field"><label class="mono" for="a-tel">Név / telefon *</label><input id="a-tel" name="elerhetoseg" required placeholder="Elérhetőség"></div>
         <button class="btn solid" type="submit">Küldés</button>
         <div class="form-ok<?= isset($_GET['ok']) ? ' show' : '' ?>">Köszönjük, megkaptuk! Hamarosan jelentkezünk.</div>
@@ -128,4 +145,37 @@ $dism = db()->query("SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva D
     </div>
   </div>
 </section>
+<?php
+// Strukturált adat: alkatrész-ItemList (Google rich results)
+$katNevPub = ['bontott' => 'bontott alkatrész', 'gyari' => 'gyári új alkatrész', 'utangyartott' => 'utángyártott alkatrész'];
+$ldItems = [];
+foreach ($parts as $i => $p) {
+    $it = [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'item' => array_filter([
+            '@type' => 'Product',
+            'name' => $p['megnevezes'],
+            'description' => trim($p['tipus'] . ' — ' . ($katNevPub[$p['kategoria']] ?? 'Ford alkatrész')),
+            'brand' => 'Ford',
+            'mpn' => $p['cikkszam'] ?: null,
+            'itemCondition' => $p['kategoria'] === 'bontott' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
+            'offers' => array_filter([
+                '@type' => 'Offer',
+                'price' => $p['ar'] !== null ? (int)$p['ar'] : null,
+                'priceCurrency' => 'HUF',
+                'availability' => ($p['statusz'] ?? 'raktaron') === 'eladva'
+                    ? 'https://schema.org/SoldOut'
+                    : 'https://schema.org/InStock',
+            ]),
+        ]),
+    ];
+    if ($it['item']['itemCondition'] === null) unset($it['item']['itemCondition']);
+    if (!$it['item']['offers']) unset($it['item']['offers']);
+    $ldItems[] = $it;
+}
+?>
+<script type="application/ld+json">
+<?= json_encode(['@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => $ldItems], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+</script>
 <?php require __DIR__ . '/../inc/lablec.php'; ?>

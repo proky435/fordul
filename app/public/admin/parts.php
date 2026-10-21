@@ -10,11 +10,43 @@ $jarNev = ['szemely' => 'Személyautó', 'haszon' => 'Haszongépjármű'];
 function ment_foto(string $tmp, int $size, ?string &$hiba): ?string
 {
     $info = @getimagesize($tmp);
-    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$info['mime'] ?? ''] ?? null;
-    if (!$ext || $size > 8 * 1024 * 1024) {
+    $mime = $info['mime'] ?? '';
+    if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || $size > 8 * 1024 * 1024) {
         $hiba = 'Csak JPG, PNG vagy WebP kép tölthető fel (max. 8 MB).';
         return null;
     }
+
+    // GD: EXIF-elforgatás + max. 1600 px + WebP-konverzió
+    if (function_exists('imagecreatefromstring')) {
+        $src = @imagecreatefromstring((string) file_get_contents($tmp));
+        if ($src) {
+            if (function_exists('exif_read_data') && $mime === 'image/jpeg') {
+                $o = (@exif_read_data($tmp) ?: [])['Orientation'] ?? 1;
+                $src = match ((int) $o) {
+                    3 => imagerotate($src, 180, 0),
+                    6 => imagerotate($src, -90, 0),
+                    8 => imagerotate($src, 90, 0),
+                    default => $src,
+                };
+            }
+            [$w, $h] = [imagesx($src), imagesy($src)];
+            $r = min(1, 1600 / max($w, $h));
+            $dst = $src;
+            if ($r < 1) {
+                $dst = imagecreatetruecolor(max(1, (int) round($w * $r)), max(1, (int) round($h * $r)));
+                imagealphablending($dst, false);
+                imagesavealpha($dst, true);
+                imagecopyresampled($dst, $src, 0, 0, 0, 0, imagesx($dst), imagesy($dst), $w, $h);
+            }
+            $name = 'p' . date('ymdHis') . bin2hex(random_bytes(3)) . '.webp';
+            if (@imagewebp($dst, UPLOAD_DIR . DIRECTORY_SEPARATOR . $name, 82)) {
+                return $name;
+            }
+        }
+    }
+
+    // Fallback GD nélkül: eredeti formátum mozgatása
+    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime];
     $name = 'p' . date('ymdHis') . bin2hex(random_bytes(3)) . '.' . $ext;
     if (!move_uploaded_file($tmp, UPLOAD_DIR . DIRECTORY_SEPARATOR . $name)) {
         $hiba = 'A képfeltöltés nem sikerült.';
@@ -33,12 +65,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    if ($action === 'statusz') {
+        $pdo->exec("UPDATE parts SET statusz = CASE WHEN statusz = 'raktaron' THEN 'eladva' ELSE 'raktaron' END WHERE id = " . (int) $_POST['id']);
+        $u = $pdo->prepare('SELECT statusz FROM parts WHERE id = ?');
+        $u->execute([(int) $_POST['id']]);
+        header('Content-Type: application/json');
+        echo json_encode(['statusz' => $u->fetchColumn()]);
+        exit;
+    }
+
     if ($action === 'save') {
         $id = (int) ($_POST['id'] ?? 0);
         $kategoria = $_POST['kategoria'] ?? '';
         $jarmu = $_POST['jarmu'] ?? '';
         $tipus = trim((string) ($_POST['tipus'] ?? ''));
         $megnevezes = trim((string) ($_POST['megnevezes'] ?? ''));
+        $cikkszam = mb_substr(trim((string) ($_POST['cikkszam'] ?? '')), 0, 60);
+        $motorkod = mb_substr(trim((string) ($_POST['motorkod'] ?? '')), 0, 40);
+        $statusz = ($_POST['statusz'] ?? '') === 'eladva' ? 'eladva' : 'raktaron';
         $ar = int_or_null(trim((string) ($_POST['ar'] ?? '')));
         $aktiv = isset($_POST['aktiv']);
 
@@ -73,15 +117,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$hiba) {
             if ($id > 0) {
                 if ($foto) {
-                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, ar=?, foto=?, fotok=?, aktiv=? WHERE id=?')
-                        ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $ar, $foto, $fotokStr, tf($aktiv), $id]);
+                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, cikkszam=?, motorkod=?, statusz=?, ar=?, foto=?, fotok=?, aktiv=? WHERE id=?')
+                        ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $foto, $fotokStr, tf($aktiv), $id]);
                 } else {
-                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, ar=?, fotok=?, aktiv=? WHERE id=?')
-                        ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $ar, $fotokStr, tf($aktiv), $id]);
+                    $pdo->prepare('UPDATE parts SET kategoria=?, jarmu=?, tipus=?, megnevezes=?, cikkszam=?, motorkod=?, statusz=?, ar=?, fotok=?, aktiv=? WHERE id=?')
+                        ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $fotokStr, tf($aktiv), $id]);
                 }
             } else {
-                $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, ar, foto, fotok, aktiv) VALUES (?,?,?,?,?,?,?,?)')
-                    ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $ar, $foto, $fotokStr, tf($aktiv)]);
+                $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, cikkszam, motorkod, statusz, ar, foto, fotok, aktiv) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+                    ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $foto, $fotokStr, tf($aktiv)]);
             }
             header('Location: /admin/parts.php');
             exit;
@@ -134,6 +178,18 @@ require __DIR__ . '/../../inc/adminnav.php';
       <div class="field"><label class="mono">Ford típus</label>
         <input name="tipus" value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Focus MK3 2008–2011">
       </div>
+      <div class="field"><label class="mono">OEM cikkszám</label>
+        <input name="cikkszam" value="<?= e($edit['cikkszam'] ?? '') ?>" placeholder="pl. 4M51-12A650-HG">
+      </div>
+      <div class="field"><label class="mono">Motorkód / váltókód</label>
+        <input name="motorkod" value="<?= e($edit['motorkod'] ?? '') ?>" placeholder="pl. HXDA / 2.0 TDCi">
+      </div>
+      <div class="field"><label class="mono">Készlet-státusz</label>
+        <select name="statusz">
+          <option value="raktaron" <?= ($edit['statusz'] ?? 'raktaron') === 'raktaron' ? 'selected' : '' ?>>Raktáron</option>
+          <option value="eladva" <?= ($edit['statusz'] ?? '') === 'eladva' ? 'selected' : '' ?>>Eladva</option>
+        </select>
+      </div>
       <div class="field"><label class="mono">Ár (Ft, üres = egyeztetés)</label>
         <input name="ar" type="number" min="0" value="<?= e((string)($edit['ar'] ?? '')) ?>">
       </div>
@@ -169,12 +225,15 @@ require __DIR__ . '/../../inc/adminnav.php';
       <?php foreach ($sorok as $s): ?>
         <tr class="<?= istrue($s['aktiv']) ? '' : 'off' ?>">
           <td><?php if ($s['foto']): ?><img class="thumb-s" src="<?= e(UPLOAD_URL . '/' . $s['foto']) ?>" alt=""><?php endif; ?></td>
-          <td><strong><?= e($s['megnevezes']) ?></strong><?php if (!empty(trim($s['fotok'] ?? ''))): ?> <span class="chip mono" style="font-size:10px">+<?= count(array_filter(explode(',', $s['fotok']))) ?> FOTÓ</span><?php endif; ?></td>
+          <td><strong><?= e($s['megnevezes']) ?></strong><?php if (!empty(trim($s['fotok'] ?? ''))): ?> <span class="chip mono" style="font-size:10px">+<?= count(array_filter(explode(',', $s['fotok']))) ?> FOTÓ</span><?php endif; ?><?php if ($s['cikkszam'] ?? ''): ?><br><span class="mono" style="font-size:11px;color:var(--mut)"><?= e($s['cikkszam']) ?><?= $s['motorkod'] ? ' · ' . e($s['motorkod']) : '' ?></span><?php elseif ($s['motorkod'] ?? ''): ?><br><span class="mono" style="font-size:11px;color:var(--mut)"><?= e($s['motorkod']) ?></span><?php endif; ?></td>
           <td class="mono"><?= e($katNev[$s['kategoria']] ?? $s['kategoria']) ?></td>
           <td class="mono"><?= e($jarNev[$s['jarmu']] ?? $s['jarmu']) ?></td>
           <td><?= e($s['tipus']) ?></td>
           <td class="mono"><?= $s['ar'] !== null ? number_format((int)$s['ar'], 0, ',', ' ') . ' Ft' : '—' ?></td>
-          <td class="mono"><?= istrue($s['aktiv']) ? 'AKTÍV' : 'REJTETT' ?></td>
+          <td class="mono">
+            <button class="st-toggle mono <?= ($s['statusz'] ?? 'raktaron') === 'eladva' ? 'eladva' : 'raktaron' ?>" type="button" data-id="<?= (int)$s['id'] ?>"><?= ($s['statusz'] ?? 'raktaron') === 'eladva' ? 'ELADVA' : 'RAKTÁRON' ?></button>
+            <?= istrue($s['aktiv']) ? 'AKTÍV' : 'REJTETT' ?>
+          </td>
           <td class="acts">
             <a href="/admin/parts.php?szerkeszt=<?= (int)$s['id'] ?>">Szerk.</a>
             <form method="post" style="display:inline" data-confirm="Biztosan törlöd: „<?= e($s['megnevezes']) ?>"?">
@@ -189,4 +248,20 @@ require __DIR__ . '/../../inc/adminnav.php';
     </table>
   </div>
 </div>
+<script>
+document.querySelectorAll('.st-toggle').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var fd = new FormData();
+    fd.append('csrf', '<?= csrf_token() ?>');
+    fd.append('action', 'statusz');
+    fd.append('id', b.dataset.id);
+    fetch('/admin/parts.php', { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        b.textContent = d.statusz === 'eladva' ? 'ELADVA' : 'RAKTÁRON';
+        b.className = 'st-toggle mono ' + d.statusz;
+      });
+  });
+});
+</script>
 <?php require __DIR__ . '/../../inc/lablec.php'; ?>

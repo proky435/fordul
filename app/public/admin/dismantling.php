@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tipus = trim((string) ($_POST['tipus'] ?? ''));
         $evjarat = trim((string) ($_POST['evjarat'] ?? ''));
         $motor = trim((string) ($_POST['motor'] ?? ''));
+        $szin = trim((string) ($_POST['szin'] ?? ''));
         $megjegyzes = trim((string) ($_POST['megjegyzes'] ?? ''));
         $aktiv = isset($_POST['aktiv']);
 
@@ -26,11 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hiba = 'A típus megadása kötelező.';
         } else {
             if ($id > 0) {
-                $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, megjegyzes=?, aktiv=? WHERE id=?')
-                    ->execute([$tipus, $evjarat, $motor, $megjegyzes, tf($aktiv), $id]);
+                $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, aktiv=? WHERE id=?')
+                    ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv), $id]);
             } else {
-                $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, megjegyzes, aktiv) VALUES (?,?,?,?,?)')
-                    ->execute([$tipus, $evjarat, $motor, $megjegyzes, tf($aktiv)]);
+                $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, szin, megjegyzes, aktiv) VALUES (?,?,?,?,?,?)')
+                    ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv)]);
             }
             header('Location: /admin/dismantling.php');
             exit;
@@ -72,6 +73,9 @@ require __DIR__ . '/../../inc/adminnav.php';
       <div class="field"><label class="mono">Motor</label>
         <input name="motor" value="<?= e($edit['motor'] ?? '') ?>" placeholder="pl. 1.6 TDCi">
       </div>
+      <div class="field"><label class="mono">Szín / színkód</label>
+        <input name="szin" value="<?= e($edit['szin'] ?? '') ?>" placeholder="pl. Panther Black / ezüst">
+      </div>
       <div class="field"><label class="mono">Megjegyzés</label>
         <input name="megjegyzes" value="<?= e($edit['megjegyzes'] ?? '') ?>" placeholder="pl. baleset, eleje sérült — hátulja ép">
       </div>
@@ -88,13 +92,14 @@ require __DIR__ . '/../../inc/adminnav.php';
 
   <div class="panel">
     <table class="atable">
-      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Megjegyzés</th><th>Státusz</th><th></th></tr></thead>
+      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th>Státusz</th><th></th></tr></thead>
       <tbody>
       <?php foreach ($sorok as $s): ?>
         <tr class="<?= istrue($s['aktiv']) ? '' : 'off' ?>">
           <td><strong><?= e($s['tipus']) ?></strong></td>
           <td class="mono"><?= e($s['evjarat']) ?></td>
           <td class="mono"><?= e($s['motor']) ?></td>
+          <td><?= e($s['szin'] ?? '') ?></td>
           <td><?= e($s['megjegyzes']) ?></td>
           <td class="mono"><?= istrue($s['aktiv']) ? 'AKTÍV' : 'REJTETT' ?></td>
           <td class="acts">
@@ -106,7 +111,7 @@ require __DIR__ . '/../../inc/adminnav.php';
           </td>
         </tr>
       <?php endforeach; ?>
-      <?php if (!$sorok): ?><tr><td colspan="6" class="mono" style="text-align:center;color:var(--mut)">A LISTA ÜRES</td></tr><?php endif; ?>
+      <?php if (!$sorok): ?><tr><td colspan="7" class="mono" style="text-align:center;color:var(--mut)">A LISTA ÜRES</td></tr><?php endif; ?>
       </tbody>
     </table>
   </div>

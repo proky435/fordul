@@ -115,6 +115,33 @@ try {
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">03 /</span>
+      <h2>Pénteki érkezés</h2>
+      <span class="hint mono">PÉNTEKEN 8:30–14:00 · ELŐZETES EGYEZTETÉSSEL</span>
+    </div>
+    <div class="request">
+      <span class="demo mono">PÉNTEKEN RAKTÁROZÁS VAN — VÁSÁRLÁS CSAK BEJELENTKEZÉSSEL</span>
+      <form method="post" action="/uzenet.php">
+        <?= csrf_field() ?>
+        <input type="hidden" name="forma" value="pentek">
+        <input type="hidden" name="vissza" value="/index.php">
+        <div class="field" style="display:none"><input name="ceg" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label class="mono" for="p-nev">Név *</label><input id="p-nev" name="nev" required placeholder="A neved"></div>
+        <div class="field"><label class="mono" for="p-tel">Telefon *</label><input id="p-tel" name="elerhetoseg" required placeholder="+36 …"></div>
+        <div class="field"><label class="mono" for="p-mit">Mit szeretnél átvenni? *</label><input id="p-mit" name="uzenet" required placeholder="pl. Focus MK3 generátor"></div>
+        <div class="field"><label class="mono" for="p-idop">Érkezés kb. (8:30–14:00)</label><input id="p-idop" name="tipus" placeholder="pl. 10:00 körül"></div>
+        <button class="btn solid" type="submit">Bejelentés küldése</button>
+        <div class="form-ok<?= isset($_GET['ok']) ? ' show' : '' ?>">Köszönjük! Visszaigazolásig a bejelentés függőben — ha sürgős, hívj: +36 30 941 3921.</div>
+        <?php if (isset($_GET['hiba'])): ?><div class="note" style="color:var(--danger)">Töltsd ki a kötelező mezőket (név, telefon, alkatrész).</div><?php endif; ?>
+        <p class="note">→ telefonon is bejelentkezhetsz: +36 30 941 3921</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="reg">
   <div class="wrap">
     <div>

@@ -66,6 +66,15 @@ SELECT * FROM (VALUES
 ) AS v(kategoria, jarmu, tipus, megnevezes, ar, aktiv)
 WHERE NOT EXISTS (SELECT 1 FROM parts);
 
+-- Példa OEM cikkszám / motorkód / státusz adatok (csak üres mezőket tölt)
+UPDATE parts SET cikkszam='7M5M-12A650-BB', motorkod='UFBA' WHERE megnevezes='5-ös sebességváltó (2.0 TDCi)' AND cikkszam='';
+UPDATE parts SET cikkszam='4M5T-13006-AP', motorkod='' WHERE megnevezes='Bal első lámpa (xenon)' AND cikkszam='';
+UPDATE parts SET cikkszam='6G91-19B796-AA' WHERE megnevezes='Klímakompresszor (1.25/1.4)' AND cikkszam='';
+UPDATE parts SET cikkszam='3M5T-14A664-AB', motorkod='HXDA' WHERE megnevezes='Generátor 1.6 TDCi (felújított)' AND cikkszam='';
+UPDATE parts SET motorkod='HHDA/HHJB' WHERE megnevezes='Motorblokk 1.8 TDCi (futott: 189e km)' AND motorkod='';
+UPDATE parts SET statusz='eladva' WHERE megnevezes='Vonóhorog (levehető golyós)';
+UPDATE parts SET statusz='eladva' WHERE megnevezes='Sony fejegység + hangszóró-szett';
+
 -- ============ ÉPPEN BONTJUK ============
 INSERT INTO dismantling (tipus, evjarat, motor, megjegyzes, aktiv)
 SELECT * FROM (VALUES
@@ -89,6 +98,16 @@ SELECT * FROM (VALUES
   ('Ford Tourneo Connect','2015','1.6 TDCi','Személyszállító kivitel, üléssorok ép', FALSE)
 ) AS v(tipus, evjarat, motor, megjegyzes, aktiv)
 WHERE NOT EXISTS (SELECT 1 FROM dismantling);
+
+-- Példa szín/színkód adatok (csak üres mezőket tölt)
+UPDATE dismantling SET szin='Panther Black (fekete metál)' WHERE tipus='Ford Mondeo MK4 kombi' AND szin='';
+UPDATE dismantling SET szin='Moondust Silver (ezüst)' WHERE tipus='Ford Focus MK2' AND szin='';
+UPDATE dismantling SET szin='Colorado Red (piros)' WHERE tipus='Ford Fiesta MK6' AND szin='';
+UPDATE dismantling SET szin='Frozen White' WHERE tipus='Ford Transit Connect' AND szin='';
+UPDATE dismantling SET szin='Sea Grey (szürke)' WHERE tipus='Ford Kuga MK1' AND szin='';
+UPDATE dismantling SET szin='Machine Silver' WHERE tipus='Ford S-Max' AND szin='';
+UPDATE dismantling SET szin='Vision (kék metál)' WHERE tipus='Ford Fiesta MK7' AND szin='';
+UPDATE dismantling SET szin='Blazer Blue' WHERE tipus='Ford Ranger' AND szin='';
 
 -- ============ POSZTOK ============
 INSERT INTO posts (rovat, cim, torzs, aktiv, letrehozva)
@@ -125,6 +144,8 @@ SELECT * FROM (VALUES
   ('kapcsolat','Kiss Andrea','kiss.andrea@gmail.com','','','A pénteki nyitvatartással kapcsolatban kérdeznék — telefonon egyeztetés után biztosan nyitva vagytok?', TRUE, now() - interval '11 days'),
   ('alkatresz','Balogh Péter','baloghpeter@t-online.hu','WF0HXXWPBHMF76543','Fiesta MK7','Hátsó csomagtérajtó komplett, spoilerrel együtt. Létezik?', TRUE, now() - interval '12 days'),
   ('alkatresz','','+36 96 444 1122','','Ranger','Pickup futómű alkatrészei érdekelnek — lengőkar, stabilizátor. Ha van, hívjatok!', TRUE, now() - interval '14 days'),
-  ('kapcsolat','Török Eszter','torok.eszter@icloud.com','','','Szeretném megköszönni a tegnapi telefonos segítséget — sikerült a csere!', TRUE, now() - interval '15 days')
+  ('kapcsolat','Török Eszter','torok.eszter@icloud.com','','','Szeretném megköszönni a tegnapi telefonos segítséget — sikerült a csere!', TRUE, now() - interval '15 days'),
+  ('pentek','Lakatos Dávid','+36 30 245 6677','','10:00 körül','Focus MK3 generátor (1.6 TDCi) átvétele pénteken.', FALSE, now() - interval '5 hours'),
+  ('pentek','Bíró Norbert','biro.norbert@gmail.com','','13:30 körül','Fiesta MK7 hátsó lökhárító — délutánra jönnék érte, még jó?', TRUE, now() - interval '2 days')
 ) AS v(forma, nev, elerhetoseg, vin, tipus, uzenet, olvasott, letrehozva)
 WHERE NOT EXISTS (SELECT 1 FROM messages);

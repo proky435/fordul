@@ -480,3 +480,11 @@ body.lb-open{overflow:hidden}
 
 /* a .pcard{display:flex} felülírná a [hidden] attribútumot — explicit szabály kell */
 .pcard[hidden]{display:none}
+
+/* ============ KÉSZLET-STÁTUSZ ============ */
+.sold{position:absolute;left:8px;top:8px;background:var(--danger,#c0392b);color:#fff;font-size:10px;letter-spacing:.12em;padding:3px 8px;font-weight:600}
+.pcard.eladva{opacity:.62}
+.pcard.eladva .thumb img{filter:grayscale(.6)}
+.st-toggle{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:3px 8px;font-size:10px;letter-spacing:.08em;font-weight:600}
+.st-toggle.raktaron{color:#1e7d32;border-color:#1e7d32}
+.st-toggle.eladva{color:var(--danger,#c0392b);border-color:var(--danger,#c0392b)}

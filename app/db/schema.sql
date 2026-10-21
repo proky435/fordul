@@ -10,6 +10,9 @@ CREATE TABLE IF NOT EXISTS parts (
     jarmu       VARCHAR(20)  NOT NULL CHECK (jarmu IN ('szemely','haszon')),
     tipus       VARCHAR(120) NOT NULL DEFAULT '',
     megnevezes  VARCHAR(200) NOT NULL,
+    cikkszam    VARCHAR(60)  NOT NULL DEFAULT '',
+    motorkod    VARCHAR(40)  NOT NULL DEFAULT '',
+    statusz     VARCHAR(12)  NOT NULL DEFAULT 'raktaron' CHECK (statusz IN ('raktaron','eladva')),
     ar          INTEGER,
     foto        VARCHAR(255),
     fotok       TEXT         NOT NULL DEFAULT '',
@@ -22,6 +25,7 @@ CREATE TABLE IF NOT EXISTS dismantling (
     tipus       VARCHAR(120) NOT NULL,
     evjarat     VARCHAR(10)  NOT NULL DEFAULT '',
     motor       VARCHAR(80)  NOT NULL DEFAULT '',
+    szin        VARCHAR(60)  NOT NULL DEFAULT '',
     megjegyzes  TEXT         NOT NULL DEFAULT '',
     aktiv       BOOLEAN      NOT NULL DEFAULT TRUE,
     letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
@@ -29,7 +33,7 @@ CREATE TABLE IF NOT EXISTS dismantling (
 
 CREATE TABLE IF NOT EXISTS messages (
     id          SERIAL PRIMARY KEY,
-    forma       VARCHAR(20)  NOT NULL DEFAULT 'kapcsolat' CHECK (forma IN ('alkatresz','kapcsolat')),
+    forma       VARCHAR(20)  NOT NULL DEFAULT 'kapcsolat' CHECK (forma IN ('alkatresz','kapcsolat','pentek')),
     nev         VARCHAR(120) NOT NULL DEFAULT '',
     elerhetoseg VARCHAR(160) NOT NULL DEFAULT '',
     vin         VARCHAR(30)  NOT NULL DEFAULT '',

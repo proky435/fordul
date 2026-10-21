@@ -32,6 +32,36 @@ document.documentElement.dataset.theme=t;}catch(e){}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=<?= @filemtime(PUBLIC_DIR . '/assets/css/style.css') ?>">
+<script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'AutoPartsStore',
+    'name' => 'Autó-Fordul Kft.',
+    'description' => 'Ford-specialista autóbontó és alkatrész-üzlet Budapesten, 2003 óta. Bontott, gyári új és utángyártott Ford alkatrészek garanciával.',
+    'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => 'Besence u. 8.',
+        'postalCode' => '1186',
+        'addressLocality' => 'Budapest',
+        'addressCountry' => 'HU',
+    ],
+    'telephone' => '+36-1-290-3903',
+    'email' => 'fordautobonto@gmail.com',
+    'openingHoursSpecification' => [[
+        '@type' => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+        'opens' => '08:30',
+        'closes' => '17:00',
+    ], [
+        '@type' => 'OpeningHoursSpecification',
+        'dayOfWeek' => 'Friday',
+        'opens' => '08:30',
+        'closes' => '14:00',
+    ]],
+    'foundingDate' => '2003',
+    'slogan' => 'Mi értünk Ford-ul!',
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+</script>
 </head>
 <body>
 <div class="hazard" aria-hidden="true"></div>

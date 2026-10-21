@@ -35,12 +35,12 @@ require __DIR__ . '/../../inc/adminnav.php';
 
   <div class="panel">
     <table class="atable">
-      <thead><tr><th>Dátum</th><th>Típus</th><th>Név / elérhetőség</th><th>VIN</th><th>Ford típus</th><th>Üzenet</th><th></th></tr></thead>
+      <thead><tr><th>Dátum</th><th>Típus</th><th>Név / elérhetőség</th><th>VIN</th><th>Ford típus / érkezés</th><th>Üzenet</th><th></th></tr></thead>
       <tbody>
       <?php foreach ($sorok as $s): ?>
         <tr class="<?= istrue($s['olvasott']) ? 'off' : 'unread' ?>">
           <td class="mono" style="white-space:nowrap"><?= e(date('m.d. H:i', strtotime($s['letrehozva']))) ?></td>
-          <td><span class="chip mono"><?= $s['forma'] === 'alkatresz' ? 'ALKATRÉSZ' : 'ÜZENET' ?></span></td>
+          <td><span class="chip mono"<?= $s['forma'] === 'pentek' ? ' style="border-color:var(--danger,#c0392b);color:var(--danger,#c0392b)"' : '' ?>><?= ['alkatresz' => 'ALKATRÉSZ', 'pentek' => 'PÉNTEK'][$s['forma']] ?? 'ÜZENET' ?></span></td>
           <td><strong><?= e($s['nev'] ?: '—') ?></strong><br><span class="mono" style="font-size:11px"><?= e($s['elerhetoseg']) ?></span></td>
           <td class="mono" style="font-size:11px"><?= e($s['vin'] ?: '—') ?></td>
           <td><?= e($s['tipus'] ?: '—') ?></td>

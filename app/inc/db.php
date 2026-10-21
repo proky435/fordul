@@ -59,12 +59,25 @@ function db_bootstrap(PDO $pdo): void
     foreach ([
         "ALTER TABLE posts ADD COLUMN fooldalon BOOLEAN NOT NULL DEFAULT FALSE" => 'SELECT fooldalon FROM posts LIMIT 1',
         "ALTER TABLE parts ADD COLUMN fotok TEXT NOT NULL DEFAULT ''" => 'SELECT fotok FROM parts LIMIT 1',
+        "ALTER TABLE parts ADD COLUMN cikkszam VARCHAR(60) NOT NULL DEFAULT ''" => 'SELECT cikkszam FROM parts LIMIT 1',
+        "ALTER TABLE parts ADD COLUMN motorkod VARCHAR(40) NOT NULL DEFAULT ''" => 'SELECT motorkod FROM parts LIMIT 1',
+        "ALTER TABLE parts ADD COLUMN statusz VARCHAR(12) NOT NULL DEFAULT 'raktaron'" => 'SELECT statusz FROM parts LIMIT 1',
+        "ALTER TABLE dismantling ADD COLUMN szin VARCHAR(60) NOT NULL DEFAULT ''" => 'SELECT szin FROM dismantling LIMIT 1',
     ] as $alter => $check) {
         try {
             $pdo->query($check);
         } catch (Throwable $e) {
             $pdo->exec($alter);
         }
+    }
+
+    // messages.forma CHECK kibővítése 'pentek' értékkel
+    try {
+        $def = (string) $pdo->query("SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'messages_forma_check'")->fetchColumn();
+        if ($def !== '' && strpos($def, 'pentek') === false) {
+            $pdo->exec("ALTER TABLE messages DROP CONSTRAINT messages_forma_check, ADD CONSTRAINT messages_forma_check CHECK (forma IN ('alkatresz','kapcsolat','pentek'))");
+        }
+    } catch (Throwable $e) {
     }
 
     try {

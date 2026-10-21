@@ -5,3 +5,6 @@
 app/public/uploads/*
 !app/public/uploads/.gitkeep
 !app/public/uploads/.htaccess
+
+# Devin CLI helyi config
+.devin/
