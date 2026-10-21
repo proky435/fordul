@@ -1,2 +1,14 @@
 RewriteEngine On
+
+# Render/proxy mögött: a mod_dir perjel-átirányítása a belső PORT-ot/http-sémát
+# tenné a Location-be (timeout). A .htaccess korábban fut — mi adjuk a jó URL-t.
+RewriteCond %{HTTP:X-Forwarded-Proto} =https
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=308,L]
+
+# HTTP kérés proxy mögött -> HTTPS (minden más esetre)
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=308,L]
+
 RewriteRule ^sitemap\.xml$ /sitemap.php [L]
