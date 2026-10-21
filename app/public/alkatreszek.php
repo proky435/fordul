@@ -40,6 +40,7 @@ $preUzenet = trim((string)($_GET['uzenet'] ?? ''));
       </div>
     </div>
     <div class="empty" id="pnoresult" style="display:none">NINCS TALÁLAT — PRÓBÁLJ MÁS KIFEJEZÉST, VAGY KÉRDEZZ TELEFONON: +36 1 290 3903</div>
+    <p class="note mono" style="font-size:11px;letter-spacing:.5px;margin-top:8px">ÁTVÉTEL: SZEMÉLYESEN A BESENCE U. 8-BAN · POSTÁZÁS / FUTÁR TELEFONOS EGYEZTETÉSSEL</p>
     <?php endif; ?>
 
     <?php foreach ($kategoriak as $key => [$code, $nev, $leiras]): ?>
@@ -65,6 +66,7 @@ $preUzenet = trim((string)($_GET['uzenet'] ?? ''));
             [ FOTÓ ]
           <?php endif; ?>
           <?php if (($p['statusz'] ?? 'raktaron') === 'eladva'): ?><span class="sold mono">ELADVA</span><?php endif; ?>
+          <?php if ($kepek && istrue($p['foto_donor'] ?? false)): ?><span class="donorphoto mono">DONORFOTÓ</span><?php endif; ?>
         </div>
         <h4><?= e($p['megnevezes']) ?></h4>
         <div class="meta mono"><?= e($p['tipus']) ?><?= $p['jarmu'] === 'haszon' ? ' · HASZONGÉPJÁRMŰ' : ' · SZEMÉLYAUTÓ' ?></div>
@@ -85,16 +87,16 @@ $preUzenet = trim((string)($_GET['uzenet'] ?? ''));
   </div>
 </section>
 
-<section class="reg" style="padding:0">
+<section class="reg" style="padding:0" id="bontas">
   <div class="wrap" style="padding-top:34px;padding-bottom:34px;display:block">
     <div class="sec-head" style="border-bottom-color:var(--reg-li-line);margin-bottom:20px">
       <span class="no mono" style="color:var(--reg-no)">02 /</span>
       <h2 style="color:var(--reg-h2)">Éppen bontjuk</h2>
-      <span class="hint mono" style="color:var(--reg-how)">AMIT AZ UDVARRON LÁTSZ, ABBÓL MAJD LESZ ALKATRÉSZ — KÉRDEZZ RÁ!</span>
+      <span class="hint mono" style="color:var(--reg-how)">AMIT AZ UDVARON LÁTSZ, ABBÓL MAJD LESZ ALKATRÉSZ — KÉRDEZZ RÁ!</span>
     </div>
     <?php if ($dism): ?>
     <table class="dtable" style="color:var(--reg-ink)">
-      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th></th></tr></thead>
       <tbody>
         <?php foreach ($dism as $d): ?>
         <?php
@@ -105,6 +107,7 @@ $preUzenet = trim((string)($_GET['uzenet'] ?? ''));
             . '#igenylo';
         ?>
         <tr>
+          <td style="width:44px"><?php if (!empty($d['foto'])): ?><img class="thumb-s" src="<?= e(UPLOAD_URL . '/' . $d['foto']) ?>" alt="<?= e($d['tipus']) ?>" loading="lazy"><?php endif; ?></td>
           <td class="tt"><?= e($d['tipus']) ?></td>
           <td class="mm"><?= e($d['evjarat']) ?></td>
           <td class="mm"><?= e($d['motor']) ?></td>

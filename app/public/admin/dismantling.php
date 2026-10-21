@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../inc/auth.php';
+require_once __DIR__ . '/../../inc/kep.php';
 require_login();
 $pdo = db();
 $hiba = '';
@@ -9,6 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     if ($action === 'delete') {
+        $st = $pdo->prepare('SELECT foto FROM dismantling WHERE id = ?');
+        $st->execute([(int) $_POST['id']]);
+        if ($f = $st->fetchColumn()) @unlink(UPLOAD_DIR . '/' . basename((string) $f));
         $pdo->prepare('DELETE FROM dismantling WHERE id = ?')->execute([(int) $_POST['id']]);
         flash('Bontási autó törölve.');
         header('Location: /admin/dismantling.php');
@@ -24,15 +28,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $megjegyzes = trim((string) ($_POST['megjegyzes'] ?? ''));
         $aktiv = isset($_POST['aktiv']);
 
+        $foto = null;
+        $fe = $_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE;
+        if ($fe !== UPLOAD_ERR_NO_FILE && $fe !== UPLOAD_ERR_OK) {
+            $hiba = 'A fotó feltöltése meghiúsult — valószínűleg túl nagy a fájl.';
+        } elseif ($fe === UPLOAD_ERR_OK) {
+            $foto = kep_feldolgozas($_FILES['foto']['tmp_name'], (int) $_FILES['foto']['size'], $hiba);
+        }
+
         if ($tipus === '') {
             $hiba = 'A típus megadása kötelező.';
-        } else {
+        } elseif (!$hiba) {
             if ($id > 0) {
-                $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, aktiv=? WHERE id=?')
-                    ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv), $id]);
+                if ($foto) {
+                    $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, foto=?, aktiv=? WHERE id=?')
+                        ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, $foto, tf($aktiv), $id]);
+                } else {
+                    $pdo->prepare('UPDATE dismantling SET tipus=?, evjarat=?, motor=?, szin=?, megjegyzes=?, aktiv=? WHERE id=?')
+                        ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv), $id]);
+                }
             } else {
-                $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, szin, megjegyzes, aktiv) VALUES (?,?,?,?,?,?)')
-                    ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv)]);
+                $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, szin, megjegyzes, foto, aktiv) VALUES (?,?,?,?,?,?,?)')
+                    ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, $foto, tf($aktiv)]);
             }
             flash('Bontási autó mentve.');
             header('Location: /admin/dismantling.php');
@@ -62,7 +79,7 @@ require __DIR__ . '/../../inc/adminnav.php';
   <?php if ($showForm): ?>
   <div class="panel">
     <h3><?= $edit ? 'Szerkesztés #' . (int)$edit['id'] : 'Új bontás alatt álló autó' ?></h3>
-    <form class="aform" method="post">
+    <form class="aform" method="post" enctype="multipart/form-data">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="save">
       <input type="hidden" name="id" value="<?= (int)($edit['id'] ?? 0) ?>">
@@ -81,6 +98,12 @@ require __DIR__ . '/../../inc/adminnav.php';
       <div class="field"><label class="mono">Megjegyzés</label>
         <input name="megjegyzes" value="<?= e($edit['megjegyzes'] ?? '') ?>" placeholder="pl. baleset, eleje sérült — hátulja ép">
       </div>
+      <div class="field"><label class="mono">Fotó az autóról (a kötegelt tételek ezt öröklik)</label>
+        <input name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+        <?php if (!empty($edit['foto'])): ?>
+          <img class="imgprev" src="<?= e(UPLOAD_URL . '/' . $edit['foto']) ?>" alt="">
+        <?php endif; ?>
+      </div>
       <label class="check"><input type="checkbox" name="aktiv" <?= !$edit || istrue($edit['aktiv']) ? 'checked' : '' ?>> Látható az oldalon</label>
       <div class="form-row">
         <button class="btn solid" type="submit">Mentés</button>
@@ -95,10 +118,11 @@ require __DIR__ . '/../../inc/adminnav.php';
 
   <div class="panel">
     <table class="atable">
-      <thead><tr><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th>Státusz</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Típus</th><th>Évjárat</th><th>Motor</th><th>Szín</th><th>Megjegyzés</th><th>Státusz</th><th></th></tr></thead>
       <tbody>
       <?php foreach ($sorok as $s): ?>
         <tr class="<?= istrue($s['aktiv']) ? '' : 'off' ?>">
+          <td><?php if ($s['foto'] ?? ''): ?><img class="thumb-s" src="<?= e(UPLOAD_URL . '/' . $s['foto']) ?>" alt=""><?php endif; ?></td>
           <td><strong><?= e($s['tipus']) ?></strong></td>
           <td class="mono"><?= e($s['evjarat']) ?></td>
           <td class="mono"><?= e($s['motor']) ?></td>
@@ -115,7 +139,7 @@ require __DIR__ . '/../../inc/adminnav.php';
           </td>
         </tr>
       <?php endforeach; ?>
-      <?php if (!$sorok): ?><tr><td colspan="7" class="mono" style="text-align:center;color:var(--mut)">A LISTA ÜRES</td></tr><?php endif; ?>
+      <?php if (!$sorok): ?><tr><td colspan="8" class="mono" style="text-align:center;color:var(--mut)">A LISTA ÜRES</td></tr><?php endif; ?>
       </tbody>
     </table>
   </div>

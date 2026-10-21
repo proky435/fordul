@@ -121,10 +121,19 @@
     });
 
     // ?jarmu=szemely|haszon a kezdőlapi kártyákból
-    var j0 = new URLSearchParams(location.search).get('jarmu');
+    var qs = new URLSearchParams(location.search);
+    var j0 = qs.get('jarmu');
     if (j0) {
       var pre = document.querySelector('.pf-chips .chip[data-j="' + j0 + '"]');
       if (pre) pre.click();
+    }
+
+    // ?q=... a kezdőlapi hero-keresőből
+    var q0 = qs.get('q');
+    if (q0) {
+      pker.value = q0;
+      pfilter();
+      pker.scrollIntoView({ block: 'center' });
     }
   }
 

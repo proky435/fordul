@@ -63,6 +63,8 @@ function db_bootstrap(PDO $pdo): void
         "ALTER TABLE parts ADD COLUMN motorkod VARCHAR(40) NOT NULL DEFAULT ''" => 'SELECT motorkod FROM parts LIMIT 1',
         "ALTER TABLE parts ADD COLUMN statusz VARCHAR(12) NOT NULL DEFAULT 'raktaron'" => 'SELECT statusz FROM parts LIMIT 1',
         "ALTER TABLE dismantling ADD COLUMN szin VARCHAR(60) NOT NULL DEFAULT ''" => 'SELECT szin FROM dismantling LIMIT 1',
+        "ALTER TABLE dismantling ADD COLUMN foto VARCHAR(255)" => 'SELECT foto FROM dismantling LIMIT 1',
+        "ALTER TABLE parts ADD COLUMN foto_donor BOOLEAN NOT NULL DEFAULT FALSE" => 'SELECT foto_donor FROM parts LIMIT 1',
         "CREATE TABLE IF NOT EXISTS tipusok (
             id          SERIAL PRIMARY KEY,
             nev         VARCHAR(120) NOT NULL UNIQUE,

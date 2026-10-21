@@ -41,7 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $motorkod = mb_substr(trim((string) ($_POST['motorkod'] ?? '')), 0, 40);
         $cikkszamPrefix = mb_substr(trim((string) ($_POST['cikkszam'] ?? '')), 0, 50);
 
-        $ins = $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, cikkszam, motorkod, statusz, ar, aktiv) VALUES (?,?,?,?,?,?,?,?,?)');
+        $ins = $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, cikkszam, motorkod, statusz, ar, foto, foto_donor, aktiv) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+        $donorFoto = trim((string) ($d['foto'] ?? '')) ?: null;
         $db = 0;
 
         // Pipált preset-tételek (+ opcionális ár a sorban)
@@ -49,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $i = (int) $idx;
             if (!isset($preset[$i])) continue;
             $ar = int_or_null(trim((string) ($_POST['pa'][$i] ?? '')));
-            $ins->execute([$kategoria, $jarmu, $tipus, $preset[$i], $cikkszamPrefix, $motorkod, 'raktaron', $ar, tf(true)]);
+            $ins->execute([$kategoria, $jarmu, $tipus, $preset[$i], $cikkszamPrefix, $motorkod, 'raktaron', $ar, $donorFoto, tf($donorFoto !== null), tf(true)]);
             $db++;
         }
 
@@ -58,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nev = trim((string) $nev);
             if ($nev === '') continue;
             $ar = int_or_null(trim((string) ($_POST['ear'][$i] ?? '')));
-            $ins->execute([$kategoria, $jarmu, $tipus, mb_substr($nev, 0, 200), $cikkszamPrefix, $motorkod, 'raktaron', $ar, tf(true)]);
+            $ins->execute([$kategoria, $jarmu, $tipus, mb_substr($nev, 0, 200), $cikkszamPrefix, $motorkod, 'raktaron', $ar, $donorFoto, tf($donorFoto !== null), tf(true)]);
             $db++;
         }
 

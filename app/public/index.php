@@ -4,8 +4,12 @@ require __DIR__ . '/../inc/fejlec.php';
 require_once __DIR__ . '/../inc/db.php';
 
 $hirek = [];
+$donorok = [];
+$donorDb = 0;
 try {
     $hirek = db()->query("SELECT * FROM posts WHERE aktiv AND rovat = 'hir' ORDER BY fooldalon DESC, letrehozva DESC LIMIT 2")->fetchAll();
+    $donorok = db()->query('SELECT * FROM dismantling WHERE aktiv ORDER BY letrehozva DESC LIMIT 4')->fetchAll();
+    $donorDb = (int) db()->query('SELECT COUNT(*) FROM dismantling WHERE aktiv')->fetchColumn();
 } catch (Throwable $e) {
 }
 ?>
@@ -15,6 +19,10 @@ try {
       <div class="kicker mono">Budapest XVIII. · Besence u. 8. · csak Ford</div>
       <h1>Köszönjük, hogy hozzánk <span class="turn">Fordul!<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="spin" cx="22" cy="22" r="19"/><polygon points="22,3 18,10 26,10"/></svg></span></h1>
       <p class="lead">2003 óta autóbontóként és Ford-alkatrész üzletként. Bontott, gyári új és utángyártott alkatrészek — minden bontott darab bevizsgálva, egyedi jelöléssel, garanciával.</p>
+      <form class="heroker" action="/alkatreszek.php" method="get">
+        <input class="mono" type="search" name="q" placeholder="KERESÉS — pl. Focus MK2 generátor, 4M51…" aria-label="Keresés az alkatrészek között">
+        <button class="btn solid" type="submit">Keresés</button>
+      </form>
       <div class="cta">
         <a class="btn solid" href="tel:+3612903903">Hívás: +36 1 290 3903</a>
         <a class="btn ghost" href="/alkatreszek.php">Alkatrész-kínálat</a>
@@ -44,6 +52,7 @@ try {
   <span class="stamp">Bevizsgált ✓</span>
   <span class="stamp">Egyedi jelöléssel</span>
   <span class="stamp">1–3 hónap garancia</span>
+  <span class="stamp">Személyes átvétel / posta egyeztetéssel</span>
 </div>
 
 <section>
@@ -92,8 +101,46 @@ try {
   <div class="wrap">
     <div class="sec-head">
       <span class="no mono">02 /</span>
+      <h2>Éppen bontjuk</h2>
+      <a class="act mono" href="/alkatreszek.php#bontas">ÖSSZES BONTÁSI AUTÓ (<?= $donorDb ?> DB) →</a>
+      <span class="hint mono">FRISSEN ÉRKEZETT — AMI MÉG AZ AUTÓBAN VAN, ARRA IS KÉRDEZHETSZ</span>
+    </div>
+    <?php if ($donorok): ?>
+    <div class="donor-cards">
+      <?php foreach ($donorok as $d): ?>
+      <?php
+        $leiras = $d['tipus'] . ($d['evjarat'] ? ' (' . $d['evjarat'] . ')' : '')
+          . ($d['motor'] ? ' · ' . $d['motor'] : '') . (($d['szin'] ?? '') ? ' · ' . $d['szin'] : '');
+        $link = '/alkatreszek.php?tipus=' . rawurlencode($d['tipus'])
+          . '&uzenet=' . rawurlencode('Érdeklődöm a bontás alatt álló autóról: ' . $leiras . '. Elérhető-e még belőle alkatrész?') . '#igenylo';
+      ?>
+      <a class="donor-card" href="<?= e($link) ?>">
+        <div class="dc-img">
+          <?php if (!empty($d['foto'])): ?>
+            <img src="<?= e(UPLOAD_URL . '/' . $d['foto']) ?>" alt="<?= e($d['tipus']) ?>" loading="lazy">
+          <?php else: ?>
+            <span class="dc-nofoto mono">[ UDVAR ]</span>
+          <?php endif; ?>
+        </div>
+        <div class="dc-body">
+          <strong><?= e($d['tipus']) ?></strong>
+          <span class="mono"><?= e(trim($d['evjarat'] . ' · ' . $d['motor'] . ' · ' . ($d['szin'] ?? ''), ' ·')) ?></span>
+        </div>
+      </a>
+      <?php endforeach; ?>
+    </div>
+    <?php else: ?>
+    <div class="empty">A BONTÁSI LISTA FELTÖLTÉS ALATT — TELEFONON MEGMONDJUK, MI ÁLL AZ UDVARON: +36 30 941 3921</div>
+    <?php endif; ?>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no mono">03 /</span>
       <h2>Alkatrész-igénylés</h2>
-      <span class="hint mono">ALVÁSZÁM ALAPJÁN PONTOS AZONOSÍTÁS</span>
+      <span class="hint mono">ALVÁZSZÁM ALAPJÁN PONTOS AZONOSÍTÁS</span>
     </div>
     <div class="request" id="igenyles">
       <span class="demo mono">AZ ÜZENET KÖZVETLENÜL AZ ÜZLETNEK MEGY</span>
@@ -118,7 +165,7 @@ try {
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <span class="no mono">03 /</span>
+      <span class="no mono">04 /</span>
       <h2>Pénteki érkezés</h2>
       <span class="hint mono">PÉNTEKEN 8:30–14:00 · ELŐZETES EGYEZTETÉSSEL</span>
     </div>
@@ -153,7 +200,7 @@ try {
       <li>3 nap helyett 1–3 hónap garancia nálunk szerelt alkatrészre</li>
       <li>Akciós vásárlási és szervizlehetőségek első kézből</li>
       <li>Személyre szabott kedvezmények</li>
-      <li>Mert nagyon sokan regisztráltak — köztük mi is</li>
+      <li>A regisztráció ingyenes — a kedvezmények viszont maradnak</li>
     </ol>
   </div>
 </section>
@@ -161,7 +208,7 @@ try {
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <span class="no mono">03 /</span>
+      <span class="no mono">05 /</span>
       <h2>Hírek</h2>
       <a class="act mono" href="/hirek.php">ÖSSZES HÍR →</a>
       <span class="hint mono">SZÁLLÍTMÁNYOK · AKCIÓK · ÜZLETI HÍREK</span>
@@ -185,7 +232,7 @@ try {
 <section>
   <div class="wrap">
     <div class="sec-head">
-      <span class="no mono">04 /</span>
+      <span class="no mono">06 /</span>
       <h2>Rólunk &amp; Kapcsolat</h2>
       <span class="hint mono">GÉPJÁRMŰ-TECHNIKUSOK — NEM KELL ÉRTENED A FORDODHOZ</span>
     </div>

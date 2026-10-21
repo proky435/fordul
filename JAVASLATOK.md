@@ -8,7 +8,7 @@
 - [ ] **Raktárhely-mező** az alkatrészhez (belső, nem publikus) — polc/sor/pozíció az adminban.
 - [ ] **Üzenet-státusz** az admin Üzeneteknél: Új → Folyamatban → Kész.
 - [ ] **Facebook-megosztás OG-képpel** oldalanként/alkatrészenként.
-- [ ] **Kereső a kezdőlapra** (hero-blokkba is).
+- [x] **Kereső a kezdőlapra** (hero-blokkba — `?q=` paraméter az `alkatreszek.php`-n automatikusan szűr)
 - [x] **CSV export** az alkatrész-listáról az adminból *(import-kompatibilis oszlopsorrend + statusz/aktiv, UTF-8 BOM Excelhez)*
 - [x] **Lightbox a fotókhoz + több fotó alkatrészenként** *(2026-10-21)*
 - [x] **Alkatrész „mutasd mindet" lapozás** *(9/db, szűrő kompatibilis)*
@@ -45,3 +45,7 @@
 
 - A régi oldalból csak a Ford-logó maradt (védjegy — nem használjuk); éles fotók kellenek.
 - A `seed.sql` idempotens; a futó demo-DB-be a sorok szintű duplikáció-ellenőrzéssel tölthetők be.
+
+## Későbbi méretezés
+
+- [ ] **Szerveroldali lapozás / AJAX-keresés** az `alkatreszek.php`-n — a `pmore`+`hidden` megoldás ~50 tételig jó; ha a CSV-import miatt 300+ tétel lesz, `LIMIT/OFFSET` vagy AJAX-endpoint kell

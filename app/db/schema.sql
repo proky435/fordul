@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS parts (
     statusz     VARCHAR(12)  NOT NULL DEFAULT 'raktaron' CHECK (statusz IN ('raktaron','eladva')),
     ar          INTEGER,
     foto        VARCHAR(255),
+    foto_donor  BOOLEAN      NOT NULL DEFAULT FALSE,
     fotok       TEXT         NOT NULL DEFAULT '',
     aktiv       BOOLEAN      NOT NULL DEFAULT TRUE,
     letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
@@ -27,6 +28,7 @@ CREATE TABLE IF NOT EXISTS dismantling (
     motor       VARCHAR(80)  NOT NULL DEFAULT '',
     szin        VARCHAR(60)  NOT NULL DEFAULT '',
     megjegyzes  TEXT         NOT NULL DEFAULT '',
+    foto        VARCHAR(255),
     aktiv       BOOLEAN      NOT NULL DEFAULT TRUE,
     letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
 );

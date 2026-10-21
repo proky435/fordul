@@ -43,7 +43,7 @@ require __DIR__ . '/../inc/fejlec.php';
       <li>Nem csak 3 napos beszerelési, hanem 1 vagy akár 3 hónap garancia az üzletünkben vásárolt, szervizünkben beszerelt alkatrészekre</li>
       <li>Aktuális kedvezményes vásárlási és szervizlehetőségekről első kézből értesülhetsz</li>
       <li>Számos személyre szabott kedvezmény</li>
-      <li>Mert nagyon sokan regisztráltak — köztük mi is</li>
+      <li>A regisztráció ingyenes — a kedvezmények viszont maradnak</li>
     </ol>
   </div>
 </section>
