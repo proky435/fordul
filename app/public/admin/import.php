@@ -4,7 +4,6 @@ require_once __DIR__ . '/../../inc/kep.php';
 require_login();
 $pdo = db();
 $hiba = '';
-$ok = '';
 
 $katNev = ['bontott' => 'Bontott', 'gyari' => 'Gyári új', 'utangyartott' => 'Utángyártott'];
 $jarNev = ['szemely' => 'Személyautó', 'haszon' => 'Haszongépjármű'];
@@ -110,7 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach (glob($imp['tmp'] . '/*') ?: [] as $f) @unlink($f);
         @rmdir($imp['tmp']);
         unset($_SESSION['import']);
-        $ok = "$db tétel importálva" . ($kihagy ? " ($kihagy kihagyva hiba miatt)" : '') . '.';
+        flash("$db tétel importálva" . ($kihagy ? " ($kihagy kihagyva hiba miatt)" : '') . '.');
+        header('Location: /admin/parts.php');
+        exit;
     }
 }
 
@@ -123,7 +124,6 @@ require __DIR__ . '/../../inc/adminnav.php';
 <div class="adminwrap">
   <h2>Alkatrész-import (CSV)</h2>
   <?php if ($hiba): ?><div class="err"><?= e($hiba) ?></div><?php endif; ?>
-  <?php if ($ok): ?><div class="note" style="color:var(--accent,#1e7d32);border:1px solid var(--accent,#1e7d32);padding:10px 14px;margin-bottom:16px"><?= e($ok) ?></div><?php endif; ?>
 
   <div class="panel" style="margin-bottom:20px">
     <h3>Hogyan működik?</h3>

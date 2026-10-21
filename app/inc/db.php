@@ -63,6 +63,13 @@ function db_bootstrap(PDO $pdo): void
         "ALTER TABLE parts ADD COLUMN motorkod VARCHAR(40) NOT NULL DEFAULT ''" => 'SELECT motorkod FROM parts LIMIT 1',
         "ALTER TABLE parts ADD COLUMN statusz VARCHAR(12) NOT NULL DEFAULT 'raktaron'" => 'SELECT statusz FROM parts LIMIT 1',
         "ALTER TABLE dismantling ADD COLUMN szin VARCHAR(60) NOT NULL DEFAULT ''" => 'SELECT szin FROM dismantling LIMIT 1',
+        "CREATE TABLE IF NOT EXISTS tipusok (
+            id          SERIAL PRIMARY KEY,
+            nev         VARCHAR(120) NOT NULL UNIQUE,
+            motorkod    VARCHAR(80)  NOT NULL DEFAULT '',
+            jarmu       VARCHAR(20)  NOT NULL DEFAULT 'szemely' CHECK (jarmu IN ('szemely','haszon')),
+            letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
+        )" => 'SELECT nev FROM tipusok LIMIT 1',
     ] as $alter => $check) {
         try {
             $pdo->query($check);
@@ -90,6 +97,19 @@ function db_bootstrap(PDO $pdo): void
         $pdo->prepare('INSERT INTO admin_users (felhasznalo, jelszo_hash) VALUES (?, ?) ON CONFLICT (felhasznalo) DO NOTHING')
             ->execute(['admin', password_hash($pass, PASSWORD_DEFAULT)]);
     }
+
+    // Típus-regiszter első feltöltése a meglévő típusnevekből
+    try {
+        $ures = (int) $pdo->query('SELECT COUNT(*) FROM tipusok')->fetchColumn() === 0;
+        if ($ures) {
+            $pdo->exec("INSERT INTO tipusok (nev)
+                SELECT DISTINCT t FROM (
+                    SELECT tipus AS t FROM parts WHERE tipus <> ''
+                    UNION SELECT tipus FROM dismantling WHERE tipus <> ''
+                ) u ON CONFLICT (nev) DO NOTHING");
+        }
+    } catch (Throwable $e) {
+    }
 }
 
 // pgsql booleanek 't'/'f' sztringként jönnek — 'f' is truthy lenne PHP-ben
@@ -102,4 +122,17 @@ function istrue($v): bool
 function tf(bool $v): string
 {
     return $v ? 't' : 'f';
+}
+
+// Típus-regiszter datalistje az űrlapokhoz (motorkód data-m attribútumban)
+function tipus_datalist(PDO $pdo): string
+{
+    $out = '<datalist id="fordtipusok">';
+    try {
+        foreach ($pdo->query('SELECT nev, motorkod FROM tipusok ORDER BY nev')->fetchAll() as $t) {
+            $out .= '<option value="' . e($t['nev']) . '"' . ($t['motorkod'] ? ' data-m="' . e($t['motorkod']) . '"' : '') . '></option>';
+        }
+    } catch (Throwable $e) {
+    }
+    return $out . '</datalist>';
 }

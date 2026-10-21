@@ -3,7 +3,6 @@ require_once __DIR__ . '/../../inc/auth.php';
 require_login();
 $pdo = db();
 $hiba = '';
-$ok = '';
 
 $katNev = ['bontott' => 'Bontott', 'gyari' => 'Gyári új', 'utangyartott' => 'Utángyártott'];
 $jarNev = ['szemely' => 'Személyautó', 'haszon' => 'Haszongépjármű'];
@@ -63,7 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($db === 0) {
             $hiba = 'Jelölj be legalább egy tételt, vagy írj be egyéb megnevezést.';
         } else {
-            $ok = "$db alkatrész felvéve a(z) {$d['tipus']}-hoz — a listában az Alkatrészek menüpont alatt találod őket.";
+            flash("$db alkatrész felvéve a(z) {$d['tipus']}-hoz.");
+            header('Location: /admin/parts.php');
+            exit;
         }
     }
 }
@@ -76,7 +77,6 @@ require __DIR__ . '/../../inc/adminnav.php';
 <div class="adminwrap">
   <h2>Kötegelt alkatrész-felvitel</h2>
   <?php if ($hiba): ?><div class="err"><?= e($hiba) ?></div><?php endif; ?>
-  <?php if ($ok): ?><div class="note" style="color:var(--accent,#1e7d32);border:1px solid var(--accent,#1e7d32);padding:10px 14px;margin-bottom:16px"><?= e($ok) ?></div><?php endif; ?>
 
   <div class="panel" style="margin-bottom:20px">
     <h3>Donorautó kiválasztása</h3>
@@ -113,7 +113,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         </select>
       </div>
       <div class="field"><label class="mono">Ford típus (rákerül minden tételre)</label>
-        <input name="tipus" value="<?= e(trim($d['tipus'] . ($d['evjarat'] ? ' ' . $d['evjarat'] : ''))) ?>">
+        <input name="tipus" list="fordtipusok" value="<?= e(trim($d['tipus'] . ($d['evjarat'] ? ' ' . $d['evjarat'] : ''))) ?>">
       </div>
       <div class="field"><label class="mono">Motorkód / váltókód</label>
         <input name="motorkod" value="<?= e($d['motor'] ?? '') ?>" placeholder="pl. UFBA">
@@ -157,6 +157,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         <a class="btn ghost" href="/admin/dismantling.php">Vissza a bontási listához</a>
       </div>
     </div>
+    <?= tipus_datalist($pdo) ?>
   </form>
   <?php endif; ?>
 </div>

@@ -34,7 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $ar, $foto, tf(true)]);
         // sticky: típus + kategória + jármű megmarad a következő tételhez
         $_SESSION['gyors_sticky'] = ['tipus' => $tipus, 'kategoria' => $kategoria, 'jarmu' => $jarmu];
-        header('Location: /admin/gyors.php?ok=1');
+        flash('Mentve — jöhet a következő.');
+        header('Location: /admin/gyors.php');
         exit;
     }
 }
@@ -47,7 +48,6 @@ require __DIR__ . '/../../inc/adminnav.php';
 ?>
 <div class="adminwrap" style="max-width:560px">
   <h2>Gyors felvitel <span class="mono" style="font-size:12px;color:var(--mut)">(telefonról, a telepről)</span></h2>
-  <?php if (isset($_GET['ok'])): ?><div class="note" style="color:var(--accent,#1e7d32);border:1px solid var(--accent,#1e7d32);padding:10px 14px;margin-bottom:16px">Mentve! Jöhet a következő.</div><?php endif; ?>
   <?php if ($hiba): ?><div class="err"><?= e($hiba) ?></div><?php endif; ?>
 
   <div class="panel">
@@ -60,7 +60,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         <input name="megnevezes" required placeholder="pl. jobb első lökhárító" autofocus>
       </div>
       <div class="field"><label class="mono">Ford típus</label>
-        <input name="tipus" value="<?= e($sticky['tipus'] ?? '') ?>" placeholder="pl. Focus MK3">
+        <input name="tipus" list="fordtipusok" value="<?= e($sticky['tipus'] ?? '') ?>" placeholder="pl. Focus MK3">
       </div>
       <div class="field"><label class="mono">Ár (Ft)</label>
         <input name="ar" type="number" min="0" inputmode="numeric" placeholder="—">
@@ -79,6 +79,7 @@ require __DIR__ . '/../../inc/adminnav.php';
       <button class="btn solid" type="submit" style="width:100%;padding:14px;font-size:16px">Tétel felvétele</button>
       <p class="note" style="margin-top:10px">OEM cikkszám, motorkód és galéria később pótolható az Alkatrészek listában.</p>
     </form>
+    <?= tipus_datalist($pdo) ?>
   </div>
 </div>
 <?php require __DIR__ . '/../../inc/lablec.php'; ?>

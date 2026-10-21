@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'delete') {
         $pdo->prepare('DELETE FROM parts WHERE id = ?')->execute([(int) $_POST['id']]);
+        flash('Alkatrész törölve.');
         header('Location: /admin/parts.php');
         exit;
     }
@@ -93,9 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'tipus' => $tipus,
                     'motorkod' => $motorkod,
                 ];
-                header('Location: /admin/parts.php?uj=1&mentve=1');
+                flash('Mentve — a típus/motor/kategória megmaradt.');
+                header('Location: /admin/parts.php?uj=1');
                 exit;
             }
+            flash('Alkatrész mentve.');
             header('Location: /admin/parts.php');
             exit;
         }
@@ -150,7 +153,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         <input name="megnevezes" required value="<?= e($edit['megnevezes'] ?? '') ?>" placeholder="pl. Jobb első lökhárító">
       </div>
       <div class="field"><label class="mono">Ford típus</label>
-        <input name="tipus" value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Focus MK3 2008–2011">
+        <input name="tipus" list="fordtipusok" value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Focus MK3 2008–2011">
       </div>
       <div class="field"><label class="mono">OEM cikkszám</label>
         <input name="cikkszam" value="<?= e($edit['cikkszam'] ?? '') ?>" placeholder="pl. 4M51-12A650-HG">
@@ -188,6 +191,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         <a class="btn ghost" href="/admin/parts.php">Mégse</a>
       </div>
     </form>
+    <?= tipus_datalist($pdo) ?>
   </div>
   <?php else: ?>
   <p style="margin-bottom:18px"><a class="btn solid" href="/admin/parts.php?uj=1">+ Új alkatrész</a></p>

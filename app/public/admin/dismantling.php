@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'delete') {
         $pdo->prepare('DELETE FROM dismantling WHERE id = ?')->execute([(int) $_POST['id']]);
+        flash('Bontási autó törölve.');
         header('Location: /admin/dismantling.php');
         exit;
     }
@@ -33,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('INSERT INTO dismantling (tipus, evjarat, motor, szin, megjegyzes, aktiv) VALUES (?,?,?,?,?,?)')
                     ->execute([$tipus, $evjarat, $motor, $szin, $megjegyzes, tf($aktiv)]);
             }
+            flash('Bontási autó mentve.');
             header('Location: /admin/dismantling.php');
             exit;
         }
@@ -65,7 +67,7 @@ require __DIR__ . '/../../inc/adminnav.php';
       <input type="hidden" name="action" value="save">
       <input type="hidden" name="id" value="<?= (int)($edit['id'] ?? 0) ?>">
       <div class="field"><label class="mono">Típus *</label>
-        <input name="tipus" required value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Ford Focus MK2">
+        <input name="tipus" list="fordtipusok" required value="<?= e($edit['tipus'] ?? '') ?>" placeholder="pl. Ford Focus MK2">
       </div>
       <div class="field"><label class="mono">Évjárat</label>
         <input name="evjarat" value="<?= e($edit['evjarat'] ?? '') ?>" placeholder="pl. 2007">
@@ -85,6 +87,7 @@ require __DIR__ . '/../../inc/adminnav.php';
         <a class="btn ghost" href="/admin/dismantling.php">Mégse</a>
       </div>
     </form>
+    <?= tipus_datalist($pdo) ?>
   </div>
   <?php else: ?>
   <p style="margin-bottom:18px"><a class="btn solid" href="/admin/dismantling.php?uj=1">+ Új autó a listára</a></p>

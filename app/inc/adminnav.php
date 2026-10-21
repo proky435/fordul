@@ -14,6 +14,7 @@ try {
     <a<?= $anav === 'import' ? ' class="sel"' : '' ?> href="/admin/import.php">Import</a>
     <a<?= $anav === 'gyors' ? ' class="sel"' : '' ?> href="/admin/gyors.php">Gyors</a>
     <a<?= $anav === 'bontas' ? ' class="sel"' : '' ?> href="/admin/dismantling.php">Éppen bontjuk</a>
+    <a<?= $anav === 'tipusok' ? ' class="sel"' : '' ?> href="/admin/tipusok.php">Típusok</a>
     <a<?= $anav === 'ingyen' ? ' class="sel"' : '' ?> href="/admin/posts.php?rovat=ingyen">Ingyen adjuk</a>
     <a<?= $anav === 'hirek' ? ' class="sel"' : '' ?> href="/admin/posts.php?rovat=hir">Hírek</a>
     <a<?= $anav === 'uzenetek' ? ' class="sel"' : '' ?> href="/admin/uzenetek.php">Üzenetek<?php if ($olvasatlan): ?><span class="abadge"><?= $olvasatlan ?></span><?php endif; ?></a>

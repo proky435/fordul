@@ -43,6 +43,14 @@ CREATE TABLE IF NOT EXISTS messages (
     letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS tipusok (
+    id          SERIAL PRIMARY KEY,
+    nev         VARCHAR(120) NOT NULL UNIQUE,
+    motorkod    VARCHAR(80)  NOT NULL DEFAULT '',
+    jarmu       VARCHAR(20)  NOT NULL DEFAULT 'szemely' CHECK (jarmu IN ('szemely','haszon')),
+    letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS posts (
     id          SERIAL PRIMARY KEY,
     rovat       VARCHAR(20)  NOT NULL CHECK (rovat IN ('ingyen','hir')),

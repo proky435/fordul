@@ -9,8 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     if ($action === 'olvasott') {
         $pdo->prepare('UPDATE messages SET olvasott = NOT olvasott WHERE id = ?')->execute([$id]);
+        flash('Megjelölve.');
     } elseif ($action === 'delete') {
         $pdo->prepare('DELETE FROM messages WHERE id = ?')->execute([$id]);
+        flash('Üzenet törölve.');
     }
     header('Location: /admin/uzenetek.php' . (isset($_GET['szur']) ? '?szur=olvasatlan' : ''));
     exit;

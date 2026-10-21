@@ -41,6 +41,19 @@ function int_or_null(string $v): ?int
     return $v === '' ? null : (int) $v;
 }
 
+// Flash-üzenet (toast) — redirect után egyszer megjelenik
+function flash(string $uzenet, string $tipus = 'ok'): void
+{
+    $_SESSION['flash'] = ['uzenet' => $uzenet, 'tipus' => $tipus];
+}
+
+function flash_get(): ?array
+{
+    $f = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    return $f;
+}
+
 // Fotó-slot: ha az assets/img/<fajl> létezik, <img>-et ad vissza,
 // egyébként helykitöltőt a várt fájlnévvel.
 function foto(string $fajl, string $alt, string $ph = '[ FOTÓ ]'): string

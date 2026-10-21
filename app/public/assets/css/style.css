@@ -489,6 +489,12 @@ body.lb-open{overflow:hidden}
 .st-toggle.raktaron{color:#1e7d32;border-color:#1e7d32}
 .st-toggle.eladva{color:var(--danger,#c0392b);border-color:var(--danger,#c0392b)}
 
+/* ============ TOAST ============ */
+.toast{position:fixed;right:16px;top:16px;z-index:950;max-width:340px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);padding:13px 18px;font-size:14px;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer;animation:toastIn .3s ease}
+.toast.err{border-left-color:var(--danger,#c0392b)}
+.toast.out{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
 /* ============ KÖTEGELT FELVITEL ============ */
 .donor-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .donor-grid .btn{white-space:nowrap}

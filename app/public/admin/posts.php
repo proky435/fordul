@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'delete') {
         $pdo->prepare('DELETE FROM posts WHERE id = ? AND rovat = ?')->execute([(int) $_POST['id'], $rovat]);
+        flash('Poszt törölve.');
         header('Location: ' . $self);
         exit;
     }
@@ -46,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('INSERT INTO posts (rovat, cim, torzs, aktiv, fooldalon) VALUES (?,?,?,?,?)')
                     ->execute([$rovat, $cim, $torzs, tf($aktiv), tf($fooldalon)]);
             }
+            flash('Poszt mentve.');
             header('Location: ' . $self);
             exit;
         }

@@ -162,6 +162,26 @@
     if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
   });
 
+  // Toast visszajelzés (admin flash)
+  var toast = document.getElementById('toast');
+  if (toast) {
+    var hide = function () { toast.classList.add('out'); setTimeout(function () { toast.remove(); }, 400); };
+    var tt = setTimeout(hide, 3500);
+    toast.addEventListener('click', function () { clearTimeout(tt); hide(); });
+  }
+
+  // Típus-regiszter: motorkód automatikus kitöltése datalist-választáskor
+  var tdl = document.getElementById('fordtipusok');
+  if (tdl) {
+    document.querySelectorAll('input[list="fordtipusok"]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var opt = tdl.querySelector('option[value="' + inp.value.replace(/"/g, '\\"') + '"]');
+        var mk = inp.form ? inp.form.querySelector('input[name="motorkod"]') : null;
+        if (opt && mk && !mk.value && opt.dataset.m) mk.value = opt.dataset.m;
+      });
+    });
+  }
+
   // Süti-tájékoztató sáv
   var cbar = document.getElementById('cookieBar');
   if (cbar) {

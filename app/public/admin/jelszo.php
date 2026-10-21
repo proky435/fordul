@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../inc/auth.php';
 require_login();
 $pdo = db();
-$hiba = $ok = '';
+$hiba = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -23,7 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $pdo->prepare('UPDATE admin_users SET jelszo_hash = ? WHERE felhasznalo = ?')
             ->execute([password_hash($uj, PASSWORD_DEFAULT), $_SESSION['admin']]);
-        $ok = 'Jelszó frissítve.';
+        flash('Jelszó frissítve.');
+        header('Location: /admin/jelszo.php');
+        exit;
     }
 }
 
@@ -36,7 +38,6 @@ require __DIR__ . '/../../inc/adminnav.php';
   <h2>Jelszócsere</h2>
   <div class="panel" style="max-width:420px">
     <?php if ($hiba): ?><div class="err"><?= e($hiba) ?></div><?php endif; ?>
-    <?php if ($ok): ?><div class="okmsg"><?= e($ok) ?></div><?php endif; ?>
     <form method="post" class="aform" style="grid-template-columns:1fr">
       <?= csrf_field() ?>
       <div class="field"><label class="mono">Jelenlegi jelszó</label><input name="regi" type="password" required autocomplete="current-password"></div>
