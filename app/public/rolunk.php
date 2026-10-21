@@ -62,6 +62,7 @@ require __DIR__ . '/../inc/fejlec.php';
       <li>Autómentés Magyarország bármely pontja és Budapest között, kedvezményes áron</li>
       <li>Műszaki vizsga esedékességéről kérésed szerint előre értesítünk</li>
       <li>Aktuális kedvezményes vásárlási és szervizlehetőségekről első kézből értesülhetsz</li>
+      <li>És minden vásárlóink meglepetés-ajándékot kap — a jó érvelés pedig élőben árengedményt ér</li>
     </ol>
   </div>
 </section>
@@ -79,7 +80,7 @@ require __DIR__ . '/../inc/fejlec.php';
       </div>
       <div class="panel">
         <h3>Gyere be hozzánk</h3>
-        <p>Személyesen is szívesen látunk minden érdeklődőt és Ford-tulajdonost alkatrész-üzletünkben: 1186 Budapest, Besence u. 8. Hétfő–csütörtök 8:30–17:00, péntek 8:30–14:00 (pénteken csak telefonos egyeztetéssel).</p>
+        <p>Személyesen is szívesen látunk minden érdeklődőt és Ford-tulajdonost alkatrész-üzletünkben: 1186 Budapest, Besence u. 8. — külön ügyfél-parkolók és ügyfélváró áll rendelkezésre. Hétfő–csütörtök 8:30–17:00, péntek 8:30–14:00 (pénteken csak telefonos egyeztetéssel).</p>
         <p>Kérdéseddel, kéréseddel fordulj bizalommal <strong>Czinkóczi Zoltán</strong> vagy <strong>Horváth Zoltán</strong> kollégáinkhoz.</p>
       </div>
       <div class="panel">

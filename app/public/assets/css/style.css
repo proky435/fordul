@@ -422,7 +422,7 @@ footer.site .mono{font-size:11px;letter-spacing:.1em}
 .atable tr.unread td{font-weight:600}
 .atable tr.unread td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 .dash{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.adminwrap{max-width:1080px;margin:0 auto;padding:36px 24px}
+.adminwrap{max-width:clamp(1080px,88vw,1900px);margin:0 auto;padding:36px 24px}
 .adminwrap h2{font-family:"Oswald";font-size:24px;text-transform:uppercase;color:var(--h1);margin-bottom:18px}
 .adminwrap .panel{margin-bottom:24px}
 .atable{width:100%;border-collapse:collapse;font-size:13.5px}
