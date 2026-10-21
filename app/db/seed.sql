@@ -157,7 +157,7 @@ INSERT INTO tipusok (nev, motorkod, jarmu) VALUES
   ('Focus MK1 1998–2004', 'FYDA', 'szemely'),
   ('Focus MK2 2004–2010', 'HXDA', 'szemely'),
   ('Focus MK3 2011–2018', 'T1DA / UFDB', 'szemely'),
-  ('Ford Focus MK4 2018–', 'ZTDG', 'szemely'),
+  ('Focus MK4 2018–', 'ZTDG', 'szemely'),
   ('Mondeo MK3 2000–2007', 'HJBA', 'szemely'),
   ('Mondeo MK4 2007–2014', 'UFBA / QXBA', 'szemely'),
   ('Mondeo MK5 2015–', 'T8CA', 'szemely'),

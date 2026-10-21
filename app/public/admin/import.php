@@ -8,6 +8,14 @@ $hiba = '';
 $katNev = ['bontott' => 'Bontott', 'gyari' => 'Gyári új', 'utangyartott' => 'Utángyártott'];
 $jarNev = ['szemely' => 'Személyautó', 'haszon' => 'Haszongépjármű'];
 
+// Félbehagyott importok árva tmp-mappáinak takarítása (1 óránál régebbiek)
+foreach (glob(sys_get_temp_dir() . '/afimp_*') ?: [] as $dir) {
+    if (is_dir($dir) && (int) filemtime($dir) < time() - 3600) {
+        foreach (glob($dir . '/*') ?: [] as $f) @unlink($f);
+        @rmdir($dir);
+    }
+}
+
 // Minta-CSV letöltése
 if (isset($_GET['sablon'])) {
     header('Content-Type: text/csv; charset=UTF-8');

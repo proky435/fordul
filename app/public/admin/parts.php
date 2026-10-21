@@ -13,8 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     if ($action === 'delete') {
+        $st = $pdo->prepare('SELECT foto, fotok FROM parts WHERE id = ?');
+        $st->execute([(int) $_POST['id']]);
+        if ($r = $st->fetch()) {
+            foreach (array_merge([(string) ($r['foto'] ?? '')], explode(',', (string) $r['fotok'])) as $f) {
+                $f = trim($f);
+                if ($f !== '') @unlink(UPLOAD_DIR . '/' . basename($f));
+            }
+        }
         $pdo->prepare('DELETE FROM parts WHERE id = ?')->execute([(int) $_POST['id']]);
-        flash('Alkatrész törölve.');
+        flash('Alkatrész és a fotói törölve.');
         header('Location: /admin/parts.php');
         exit;
     }
@@ -121,6 +129,12 @@ if (isset($_GET['export'])) {
     exit;
 }
 
+if (isset($_GET['sticky_torles'])) {
+    unset($_SESSION['sticky_parts']);
+    header('Location: /admin/parts.php?uj=1');
+    exit;
+}
+
 $edit = null;
 if (isset($_GET['szerkeszt'])) {
     $st = $pdo->prepare('SELECT * FROM parts WHERE id = ?');
@@ -128,8 +142,10 @@ if (isset($_GET['szerkeszt'])) {
     $edit = $st->fetch() ?: null;
 }
 // Új tételnél az utolsó mentés mezői előtöltve (sticky)
+$stickyAktiv = false;
 if (!$edit && isset($_GET['uj']) && !empty($_SESSION['sticky_parts'])) {
     $edit = $_SESSION['sticky_parts'];
+    $stickyAktiv = true;
 }
 $showForm = $edit || isset($_GET['uj']) || $hiba;
 $sorok = $pdo->query('SELECT * FROM parts ORDER BY letrehozva DESC')->fetchAll();
@@ -150,7 +166,7 @@ require __DIR__ . '/../../inc/adminnav.php';
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="save">
       <input type="hidden" name="id" value="<?= (int)($edit['id'] ?? 0) ?>">
-      <?php if (isset($_GET['mentve'])): ?><div class="note" style="color:var(--accent,#1e7d32)">Mentve! A típus/motor/kategória megmaradt — folytathatod a következő tétellel.</div><?php endif; ?>
+      <?php if ($stickyAktiv): ?><div class="note">Előtöltve az utolsó tételből — <a href="/admin/parts.php?sticky_torles=1">előtöltés törlése</a></div><?php endif; ?>
       <div class="field"><label class="mono">Kategória *</label>
         <select name="kategoria">
           <?php foreach ($katNev as $k => $n): ?>

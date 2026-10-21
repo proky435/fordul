@@ -21,7 +21,10 @@ $preset = [
 $d = null;
 if (isset($_GET['d']) || isset($_POST['d'])) {
     $id = (int) ($_GET['d'] ?? $_POST['d']);
-    $st = $pdo->prepare('SELECT d.*, t.jarmu AS reg_jarmu, t.motorkod AS reg_motorkod FROM dismantling d LEFT JOIN tipusok t ON t.nev = d.tipus WHERE d.id = ?');
+    $st = $pdo->prepare("SELECT d.*, t.jarmu AS reg_jarmu, t.motorkod AS reg_motorkod
+        FROM dismantling d
+        LEFT JOIN tipusok t ON lower(regexp_replace(t.nev, '^ford\\s+', '', 'i')) = lower(regexp_replace(d.tipus, '^ford\\s+', '', 'i'))
+        WHERE d.id = ?");
     $st->execute([$id]);
     $d = $st->fetch() ?: null;
 }
