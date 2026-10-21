@@ -33,10 +33,11 @@
 - [x] **sitemap.xml + robots.txt + meta description** oldalanként *(2026-10-21)*
 - [x] **Süti-tájékoztató + ÁSZF/adatkezelés** *(banner + oldal)*
 - [x] **SMTP e-mail értesítés** új üzenetnél (env-vezérelt, `SMTP_HOST` nélkül inaktív)
-- [ ] **Rate-limit az admin loginra** (IP-s limit + késleltetés)
+- [x] **Rate-limit az admin loginra** *(login_attempts tábla: 5 hiba/15 perc → 15 perces IP-tiltás + 0,7s késleltetés)*
 - [x] **Feltöltött képek feldolgozása**: MIME-magic whitelist, EXIF-elforgatás, átméretezés/thumbnail *(GD: 1600px + WebP, 2026-10-21)*
-- [ ] **Backup-script**: cron/compose `pg_dump` → `backups/`, hetente, külső tárhelyre
-- [ ] **Render-deploy + `ADMIN_PASSWORD` + uploads persistent disk** — README checklist alapján
+- [x] **Backup-script**: *(compose `backup` service heti `pg_dump` → `backups/*.sql.gz`, 30 nap retention + `scripts/backup.sh` VPS-cronhoz)*
+- [x] **Render-deploy + `ADMIN_PASSWORD` + uploads persistent disk** *(`render.yaml` blueprint: Docker web + PG + 5GB disk + generált jelszó)*
+- [ ] **Backups külső tárhelyre másolása** (`rclone` → Drive/S3 a Render/VPS mellé)
 - [ ] **Éles fotók**: `uzlet.jpg`, `raktar.jpg`, `udvar.jpg`, `csapat.jpg`, `muhely.jpg`, `szerviz.jpg` → `app/public/assets/img/`
 - [ ] **Domain + HTTPS** átkötés a Webnode-ból
 

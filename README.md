@@ -65,17 +65,33 @@ fotók így átmennek a feltöltésen, a GD pedig WebP-re tömöríti őket.
 
 ## Render deploy
 
+A repóban ott a **`render.yaml` blueprint** — Renderen „New → Blueprint" → repo
+kiválasztása, és minden létrejön (Docker web + Postgres + 5GB disk az uploads-ra,
+az `ADMIN_PASSWORD`-et a Render generálja). Kézi út, ha a blueprintet nem használnád:
+
 1. Új **Web Service** → Docker, a repo gyökeréből.
 2. Adj hozzá **Render PostgreSQL**-t, és kösd a `DATABASE_URL` env-hez
-   (a managed PG „Internal Database URL"-je).
+   (a managed PG „Internal Database URL"-je). Figyelem: a free PG ~90 nap után
+   lejár — éleshez válassz fizetős plant.
 3. Állítsd be az `ADMIN_PASSWORD` env-et (az első boot hozza létre a fiókot).
-4. Perzisztens fájlokhoz (feltöltött fotók) érdemes **Diszket** csatolni
-   az `app/public/uploads` útvonalra — nélküle redeploynál elvesznek.
+4. A feltöltött fotókhoz **Diszk** kell az `/var/www/app/public/uploads`
+   útvonalra — nélküle redeploynál elvesznek (a blueprint ezt már beállítja).
+
+## Adatbázis-mentés
+
+- **Automatikus**: a compose `backup` service hetente `pg_dump`-ot ír a
+  `./backups/` mappába (`*.sql.gz`), 30 nap retention. `docker compose up` esetén
+  magától fut — időköze/megőrzése a `BACKUP_INTERVAL` / `BACKUP_KEEP_DAYS` env-ekkel
+  szabályozható.
+- **Kézi/cron** (VPS): `scripts/backup.sh` — a futó compose DB-ből dump, ugyanide.
+  Cron-példa a fájl fejlécében. Külső tárhelyre érdemes `rclone`-nal másolni.
+- **Visszatöltés**: `zcat backups/fordbonto-*.sql.gz | docker compose exec -T db psql -U ford -d fordbonto`
 
 ## Admin
 
 `/admin` — felhasználó: `admin`, jelszó: `ADMIN_PASSWORD` env
 (a compose-fájlban `valtoztasd-meg`, élesben cseréld!). Jelszócsere: `/admin/jelszo.php`.
+A belépés IP-alapú rate-limittel védett: 5 hibás próbálkozás / 15 perc → 15 perces tiltás.
 
 - **Alkatrészek**: kategória (bontott/gyári/utángyártott), jármű (személy/haszon),
   típus, megnevezés, OEM cikkszám, motorkód, ár, főkép + galéria, készlet-státusz

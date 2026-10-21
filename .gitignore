@@ -8,3 +8,6 @@ app/public/uploads/*
 
 # Devin CLI helyi config
 .devin/
+
+# adatbázis-mentések
+backups/

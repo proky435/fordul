@@ -34,6 +34,23 @@ services:
       timeout: 3s
       retries: 10
 
+  backup:
+    image: postgres:16-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ford
+      PGPASSWORD: ford
+      PGDATABASE: fordbonto
+      BACKUP_INTERVAL: 604800
+      BACKUP_KEEP_DAYS: 30
+    volumes:
+      - ./backups:/backups
+      - ./scripts/db-backup-loop.sh:/db-backup-loop.sh:ro
+    entrypoint: ["sh", "/db-backup-loop.sh"]
+
 volumes:
   pgdata:
   uploads:

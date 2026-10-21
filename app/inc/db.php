@@ -70,6 +70,12 @@ function db_bootstrap(PDO $pdo): void
             jarmu       VARCHAR(20)  NOT NULL DEFAULT 'szemely' CHECK (jarmu IN ('szemely','haszon')),
             letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
         )" => 'SELECT nev FROM tipusok LIMIT 1',
+        "CREATE TABLE IF NOT EXISTS login_attempts (
+            ip           VARCHAR(45) PRIMARY KEY,
+            probalkozas  INTEGER      NOT NULL DEFAULT 0,
+            elso         TIMESTAMPTZ  NOT NULL DEFAULT now(),
+            zarva        TIMESTAMPTZ
+        )" => 'SELECT ip FROM login_attempts LIMIT 1',
     ] as $alter => $check) {
         try {
             $pdo->query($check);

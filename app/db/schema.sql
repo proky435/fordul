@@ -51,6 +51,13 @@ CREATE TABLE IF NOT EXISTS tipusok (
     letrehozva  TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS login_attempts (
+    ip           VARCHAR(45) PRIMARY KEY,
+    probalkozas  INTEGER      NOT NULL DEFAULT 0,
+    elso         TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    zarva        TIMESTAMPTZ
+);
+
 CREATE TABLE IF NOT EXISTS posts (
     id          SERIAL PRIMARY KEY,
     rovat       VARCHAR(20)  NOT NULL CHECK (rovat IN ('ingyen','hir')),
