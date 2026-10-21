@@ -400,6 +400,10 @@ footer.site .mono{font-size:11px;letter-spacing:.1em}
 .adminbar a:hover{color:var(--footer-strong)}
 .adminbar a.sel{color:var(--accent);border-color:var(--accent)}
 .adminbar .abadge{display:inline-block;background:var(--danger);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;margin-left:6px}
+.ab-drop{position:relative}
+.ab-menu{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:200px;background:var(--footer-bg);border:1px solid var(--line);padding:6px;flex-direction:column}
+.ab-drop:hover .ab-menu,.ab-drop:focus-within .ab-menu{display:flex}
+.ab-menu a{display:block;white-space:nowrap}
 .atable tr.unread td{font-weight:600}
 .atable tr.unread td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
 .dash{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -498,3 +502,8 @@ body.lb-open{overflow:hidden}
 /* ============ KÖTEGELT FELVITEL ============ */
 .donor-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .donor-grid .btn{white-space:nowrap}
+.fv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:8px}
+.fv-card{display:flex;flex-direction:column}
+.fv-card p{flex:1}
+.fv-card .btn{align-self:flex-start;margin-top:8px}
+.fv-badge{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.14em;padding:3px 8px;margin-bottom:10px}
