@@ -388,7 +388,7 @@ footer.site .mono{font-size:11px;letter-spacing:.1em}
 
 /* ============ VISSZA AZ ELEJÉRE ============ */
 .toTop{
-  position:fixed;right:18px;bottom:18px;z-index:80;
+  position:fixed;right:18px;bottom:46px;z-index:80;
   display:flex;align-items:center;gap:8px;cursor:pointer;
   background:var(--tt-bg);border:1.5px solid var(--tt-line);color:var(--tt-ink);
   padding:9px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;

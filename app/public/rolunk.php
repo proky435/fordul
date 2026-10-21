@@ -67,6 +67,10 @@ require __DIR__ . '/../inc/fejlec.php';
         <p>Személyesen is szívesen látunk minden érdeklődőt és Ford-tulajdonost alkatrész-üzletünkben: 1186 Budapest, Besence u. 8. Hétfő–csütörtök 8:30–17:00, péntek 8:30–14:00 (pénteken csak telefonos egyeztetéssel).</p>
         <p>Kérdéseddel, kéréseddel fordulj bizalommal <strong>Czinkóczi Zoltán</strong> vagy <strong>Horváth Zoltán</strong> kollégáinkhoz.</p>
       </div>
+      <div class="panel">
+        <h3>Környezettudatos bontás</h3>
+        <p>A bontott alkatrészekkel nemcsak pénzt, hanem nyersanyagot is spórolunk — minden újrahasznosított futómű, váltó vagy karosszériaelem egy kevesebb új gyártás és egy kevesebb hulladék. A bontásból származó veszélyes hulladékot (olaj, fagyálló, akkumulátor) szabályosan, szakosítva kezeljük.</p>
+      </div>
     </div>
   </div>
 </section>
