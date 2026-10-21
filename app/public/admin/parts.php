@@ -100,6 +100,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare('INSERT INTO parts (kategoria, jarmu, tipus, megnevezes, cikkszam, motorkod, statusz, ar, foto, fotok, aktiv) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
                     ->execute([$kategoria, $jarmu, $tipus, $megnevezes, $cikkszam, $motorkod, $statusz, $ar, $foto, $fotokStr, tf($aktiv)]);
             }
+            // A kipipált/régebbi galériafotók, amik kiestek a listából: ref-ellenőrzéses törlés
+            if ($id > 0) {
+                $regiek = array_filter(array_map('trim', explode(',', $fotokDb)));
+                foreach (array_diff($regiek, $fotokLista) as $eltavolitott) {
+                    kep_torol($pdo, $eltavolitott);
+                }
+            }
             if (isset($_POST['save_new'])) {
                 // Sticky mezők: a következő „Új alkatrész" űrlap ezekkel nyílik
                 $_SESSION['sticky_parts'] = [
@@ -111,13 +118,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('Mentve — a típus/motor/kategória megmaradt.');
                 header('Location: /admin/parts.php?uj=1');
                 exit;
-            }
-            // A kipipált/régebbi galériafotók, amik kiestek a listából: ref-ellenőrzéses törlés
-            if ($id > 0) {
-                $regiek = array_filter(array_map('trim', explode(',', $fotokDb)));
-                foreach (array_diff($regiek, $fotokLista) as $eltavolitott) {
-                    kep_torol($pdo, $eltavolitott);
-                }
             }
             flash('Alkatrész mentve.');
             header('Location: /admin/parts.php');
