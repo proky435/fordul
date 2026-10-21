@@ -34,6 +34,7 @@ function smtp_send(string $host, int $port, string $user, string $pass, string $
     if (!$fp) {
         throw new RuntimeException("kapcsolódás sikertelen: $errstr");
     }
+    stream_set_timeout($fp, 10);
     $rd = function () use ($fp): string {
         $buf = '';
         while (($line = fgets($fp, 512)) !== false) {
@@ -53,7 +54,7 @@ function smtp_send(string $host, int $port, string $user, string $pass, string $
     };
 
     $rd();
-    $me = $_SERVER['SERVER_NAME'] ?? 'fordbonto';
+    $me = preg_replace('/[^a-zA-Z0-9.-]/', '', (string) ($_SERVER['SERVER_NAME'] ?? 'fordbonto')) ?: 'fordbonto';
     $cmd("EHLO $me", '250');
     if ($secure === 'tls') {
         $cmd('STARTTLS', '220');
@@ -74,6 +75,7 @@ function smtp_send(string $host, int $port, string $user, string $pass, string $
         'From: ' . $from,
         'To: ' . $to,
         'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+        'Date: ' . date(DATE_RFC2822),
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',

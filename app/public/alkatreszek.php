@@ -87,7 +87,7 @@ function pcard(array $p): void
           <img src="<?= e(UPLOAD_URL . '/' . $kepek[0]) ?>" alt="<?= e($p['megnevezes']) ?>" loading="lazy">
           <?php if (count($kepek) > 1): ?><span class="thumb-n mono">+<?= count($kepek) - 1 ?></span><?php endif; ?>
         <?php else: ?>
-          [ FOTÓ ]
+          <?= part_icon($p['megnevezes']) ?>
         <?php endif; ?>
         <?php if ($eladva): ?><span class="sold mono">ELADVA</span><?php endif; ?>
         <?php if ($kepek && istrue($p['foto_donor'] ?? false)): ?><span class="donorphoto mono">DONORFOTÓ</span><?php endif; ?>
