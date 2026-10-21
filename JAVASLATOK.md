@@ -48,4 +48,4 @@
 
 ## Későbbi méretezés
 
-- [ ] **Szerveroldali lapozás / AJAX-keresés** az `alkatreszek.php`-n — a `pmore`+`hidden` megoldás ~50 tételig jó; ha a CSV-import miatt 300+ tétel lesz, `LIMIT/OFFSET` vagy AJAX-endpoint kell
+- [x] **Szerveroldali lapozás + szűrés** az `alkatreszek.php`-n — `?q=/kategoria=/jarmu=/oldal=` mind SQL-ben; szűretlen nézeten 9/kategória + „MIND A X MUTATÁSA" → lapozott lista (24/lap, számozott pager), JSON-LD csak szűretlenül (LIMIT 50)

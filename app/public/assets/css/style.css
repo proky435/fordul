@@ -342,6 +342,13 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ============ ALKATRÉSZ-SZŰRŐ ============ */
 .pfilter{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.pf-form{display:flex;gap:8px;flex:1;min-width:260px}
+.pf-form input{flex:1}
+.pf-sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:22px 0 6px;font-size:12px}
+.pager a,.pager .pg-cur{padding:6px 12px;border:1px solid var(--line);text-decoration:none;color:inherit}
+.pager a:hover{border-color:var(--accent);color:var(--accent)}
+.pager .pg-cur{border-color:var(--accent);color:var(--accent);font-weight:600}
 .pfilter input{
   flex:1;min-width:240px;padding:10px 12px;border:1px solid var(--input-line);
   background:var(--input-bg);font-size:13px;color:var(--input-ink);
@@ -349,6 +356,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 .pfilter input:focus{outline:none;border-color:var(--accent)}
 .pf-chips{display:flex;gap:8px}
 .pf-chips .chip{cursor:pointer;font-family:"IBM Plex Mono",monospace;padding:5px 12px}
+a.chip{text-decoration:none;color:inherit}
 .pf-chips .chip.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
 :root[data-theme="sotet"] .pf-chips .chip.sel{color:#14161a}
 

@@ -80,70 +80,7 @@
     });
   }
 
-  // Alkatrész-szűrő (alkatreszek.php)
-  var pker = document.getElementById('pker');
-  var cards = document.querySelectorAll('.pcard');
-  if (pker && cards.length) {
-    var chips = document.querySelectorAll('.pf-chips .chip');
-    var noRes = document.getElementById('pnoresult');
-    var jar = '';
-    var pmoreBtns = document.querySelectorAll('.pmore');
-    function pfilter() {
-      var q = pker.value.trim().toLowerCase();
-      var filtering = q !== '' || jar !== '';
-      var n = 0;
-      cards.forEach(function (c) {
-        var ok = (!q || (c.dataset.k || '').indexOf(q) !== -1) && (!jar || c.dataset.j === jar);
-        var collapsed = c.dataset.xtra === '1' && c.parentElement.dataset.collapsed === '1';
-        var show = ok && (filtering || !collapsed);
-        c.hidden = !show;
-        if (show) n++;
-      });
-      if (noRes) noRes.style.display = n ? 'none' : 'block';
-      // Szűrés közben minden találat látszik — a „mutasd mindet" gomb felesleges
-      pmoreBtns.forEach(function (btn) {
-        var p = btn._pmoreP || (btn._pmoreP = btn.closest('p'));
-        if (!p) return;
-        p.style.display = filtering ? 'none'
-          : (p.previousElementSibling && p.previousElementSibling.dataset.collapsed === '1' ? '' : 'none');
-      });
-    }
-    pmoreBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var list = btn.closest('p').previousElementSibling;
-        if (list && list.classList.contains('plist')) {
-          list.removeAttribute('data-collapsed');
-          pfilter();
-        }
-        btn.closest('p').remove();
-      });
-    });
-    pker.addEventListener('input', pfilter);
-    chips.forEach(function (ch) {
-      ch.addEventListener('click', function () {
-        chips.forEach(function (x) { x.classList.remove('sel'); });
-        ch.classList.add('sel');
-        jar = ch.dataset.j;
-        pfilter();
-      });
-    });
-
-    // ?jarmu=szemely|haszon a kezdőlapi kártyákból
-    var qs = new URLSearchParams(location.search);
-    var j0 = qs.get('jarmu');
-    if (j0) {
-      var pre = document.querySelector('.pf-chips .chip[data-j="' + j0 + '"]');
-      if (pre) pre.click();
-    }
-
-    // ?q=... a kezdőlapi hero-keresőből
-    var q0 = qs.get('q');
-    if (q0) {
-      pker.value = q0;
-      pfilter();
-      pker.scrollIntoView({ block: 'center' });
-    }
-  }
+  // (Az alkatrész-szűrés és lapozás szerveroldali — ?q=/kategoria=/jarmu=/oldal=)
 
   // Lightbox a kártyák fotóihoz
   var lb = null, lbImgs = [], lbIdx = 0;

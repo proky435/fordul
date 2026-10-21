@@ -68,8 +68,8 @@ try {
         <h3>Bontott alkatrészek</h3>
         <p>EU-ból érkező Fordokból, bevizsgálás után, egyedi jelöléssel és garanciával.</p>
         <div class="chips">
-          <a class="chip mono" href="/alkatreszek.php?jarmu=szemely#kat-bontott">SZEMÉLYAUTÓ →</a>
-          <a class="chip mono" href="/alkatreszek.php?jarmu=haszon#kat-bontott">HASZONGÉPJÁRMŰ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=bontott&amp;jarmu=szemely">SZEMÉLYAUTÓ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=bontott&amp;jarmu=haszon">HASZONGÉPJÁRMŰ →</a>
         </div>
         <div class="bar" aria-hidden="true"></div>
       </article>
@@ -78,8 +78,8 @@ try {
         <h3>Gyári új alkatrészek</h3>
         <p>Eredeti gyári Ford alkatrészek — minőség és megbízhatóság első kézből.</p>
         <div class="chips">
-          <a class="chip mono" href="/alkatreszek.php?jarmu=szemely#kat-gyari">SZEMÉLYAUTÓ →</a>
-          <a class="chip mono" href="/alkatreszek.php?jarmu=haszon#kat-gyari">HASZONGÉPJÁRMŰ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=gyari&amp;jarmu=szemely">SZEMÉLYAUTÓ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=gyari&amp;jarmu=haszon">HASZONGÉPJÁRMŰ →</a>
         </div>
         <div class="bar" aria-hidden="true"></div>
       </article>
@@ -88,8 +88,8 @@ try {
         <h3>Utángyártott újak</h3>
         <p>Költséghatékony alternatíva, szintén személyautóhoz és haszongépjárműhöz.</p>
         <div class="chips">
-          <a class="chip mono" href="/alkatreszek.php?jarmu=szemely#kat-utangyartott">SZEMÉLYAUTÓ →</a>
-          <a class="chip mono" href="/alkatreszek.php?jarmu=haszon#kat-utangyartott">HASZONGÉPJÁRMŰ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=utangyartott&amp;jarmu=szemely">SZEMÉLYAUTÓ →</a>
+          <a class="chip mono" href="/alkatreszek.php?kategoria=utangyartott&amp;jarmu=haszon">HASZONGÉPJÁRMŰ →</a>
         </div>
         <div class="bar" aria-hidden="true"></div>
       </article>
