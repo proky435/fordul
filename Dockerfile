@@ -11,6 +11,8 @@ RUN printf "upload_max_filesize = 25M\npost_max_size = 64M\nmemory_limit = 256M\
     > /usr/local/etc/php/conf.d/uploads.ini
 
 COPY app/ /var/www/app/
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/app/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
@@ -20,3 +22,4 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     && chown -R www-data:www-data /var/www/app/public/uploads
 
 EXPOSE 80
+CMD ["docker-entrypoint.sh"]

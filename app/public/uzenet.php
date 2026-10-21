@@ -37,7 +37,7 @@ if ($uzenet === '' || !$elervenyes) {
 
 // IP-rate-limit: max 10 űrlap-beküldés óránként ugyanarról a címről
 db()->exec('CREATE TABLE IF NOT EXISTS form_attempts (ip VARCHAR(45) PRIMARY KEY, cnt INT NOT NULL DEFAULT 0, reset_at TIMESTAMP NOT NULL)');
-$faIp = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+$faIp = client_ip();
 $fa = db()->prepare('SELECT cnt, reset_at FROM form_attempts WHERE ip = ?');
 $fa->execute([$faIp]);
 $faRow = $fa->fetch();

@@ -2,6 +2,10 @@
 declare(strict_types=1);
 
 if (session_status() === PHP_SESSION_NONE) {
+    // Render/proxy mögött a tényleges HTTPS az X-Forwarded-Proto-ban jön
+    $https = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' && (getenv('TRUST_PROXY') || getenv('RENDER')));
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
     session_start();
 }
 
@@ -34,6 +38,20 @@ function csrf_check(): void
         http_response_code(419);
         exit('Érvénytelen kérés, töltsd újra az oldalt.');
     }
+}
+
+// Kliens-IP: XFF csak megbízható proxy mögött (Render / TRUST_PROXY=1) —
+// ilyenkor az UTOLSó elem a proxy által látott cím (az első hamisítható).
+function client_ip(): string
+{
+    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    $xff = trim((string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''));
+    $ip = $remote;
+    if ((getenv('TRUST_PROXY') || getenv('RENDER')) && $xff !== '') {
+        $parts = explode(',', $xff);
+        $ip = trim($parts[array_key_last($parts)]) ?: $remote;
+    }
+    return mb_substr($ip, 0, 45);
 }
 
 function int_or_null(string $v): ?int

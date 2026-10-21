@@ -5,17 +5,7 @@ $hiba = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $pdo = db();
-    // IP-felismerés: XFF csak megbízható proxy mögött (Render / TRUST_PROXY=1) —
-    // ilyenkor az UTOLSÓ elem a proxy által látott kliens (az első hamisítható).
-    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
-    $xff = trim((string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''));
-    $proxyMogett = getenv('TRUST_PROXY') || getenv('RENDER');
-    $ip = $remote;
-    if ($proxyMogett && $xff !== '') {
-        $xffParts = explode(',', $xff);
-        $ip = trim($xffParts[array_key_last($xffParts)]) ?: $remote;
-    }
-    $ip = mb_substr($ip, 0, 45);
+    $ip = client_ip();
 
     $att = $pdo->prepare('SELECT zarva FROM login_attempts WHERE ip = ?');
     $att->execute([$ip]);

@@ -45,6 +45,7 @@ function db_opts(): array
 // és ha nincs admin fiók, létrehozza az ADMIN_PASSWORD env-ből.
 function db_bootstrap(PDO $pdo): void
 {
+    $fresh = false;
     try {
         $pdo->query('SELECT 1 FROM messages LIMIT 1');
         $pdo->query('SELECT 1 FROM admin_users LIMIT 1');
@@ -52,6 +53,19 @@ function db_bootstrap(PDO $pdo): void
         $sql = file_get_contents(ROOT . DIRECTORY_SEPARATOR . 'db' . DIRECTORY_SEPARATOR . 'schema.sql');
         if ($sql !== false) {
             $pdo->exec($sql);
+            $fresh = true;
+        }
+    }
+
+    // Friss (üres) adatbázisnál demóadat-seed — SEED_DEMO=0-val kikapcsolható
+    if ($fresh && getenv('SEED_DEMO') !== '0') {
+        $seed = file_get_contents(ROOT . DIRECTORY_SEPARATOR . 'db' . DIRECTORY_SEPARATOR . 'seed.sql');
+        if ($seed !== false) {
+            try {
+                $pdo->exec($seed);
+            } catch (Throwable $e) {
+                error_log('seed.sql: ' . $e->getMessage());
+            }
         }
     }
 
